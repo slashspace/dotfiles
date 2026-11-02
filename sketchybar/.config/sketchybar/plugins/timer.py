@@ -232,46 +232,73 @@ def is_process_running(pid):
         return False
 
 
-def is_timer_process(pid):
-    result = subprocess.run(
-        ["ps", "-p", str(pid), "-o", "command="],
-        capture_output=True,
-        check=False,
-        text=True,
-    )
-
-    return os.path.basename(__file__) in result.stdout
-
-
 def is_current_process():
     return read_pid() == os.getpid()
 
 
-def stop_running(clear_label):
-    pid = read_pid()
+def _ancestor_pids():
+    """All ancestor pids of this process — never kill these, because a
+    wrapper shell that merely mentions "timer.py" in its own command line
+    would otherwise match the scan below."""
+    pids = set()
+    pid = os.getpid()
+    for _ in range(20):
+        result = subprocess.run(
+            ["ps", "-o", "ppid=", "-p", str(pid)],
+            capture_output=True,
+            check=False,
+            text=True,
+        )
+        try:
+            pid = int(result.stdout.strip())
+        except ValueError:
+            break
+        if pid <= 1:
+            break
+        pids.add(pid)
+    return pids
 
-    if pid and pid != os.getpid() and is_process_running(pid) and is_timer_process(pid):
+
+def stop_running(clear_label):
+    # Kill every other timer.py process instead of trusting the pid file:
+    # the file can go stale when instances race each other, and any orphan
+    # would keep overwriting the bar label.
+    me = os.getpid()
+    protected = _ancestor_pids() | {me}
+    victims = []
+    result = subprocess.run(
+        ["ps", "-axo", "pid=,command="],
+        capture_output=True,
+        check=False,
+        text=True,
+    )
+    for line in result.stdout.splitlines():
+        if "timer.py" not in line or "python" not in line:
+            continue
+        try:
+            pid = int(line.strip().split(None, 1)[0])
+        except (IndexError, ValueError):
+            continue
+        if pid not in protected:
+            victims.append(pid)
+
+    for pid in victims:
         try:
             os.kill(pid, signal.SIGTERM)
         except ProcessLookupError:
             pass
 
-        for _ in range(10):
-            if not is_process_running(pid):
-                break
-            time.sleep(0.1)
+    for _ in range(10):
+        if not any(is_process_running(pid) for pid in victims):
+            break
+        time.sleep(0.1)
 
+    for pid in victims:
         if is_process_running(pid):
             try:
                 os.kill(pid, signal.SIGKILL)
             except ProcessLookupError:
                 pass
-            for _ in range(10):
-                if not is_process_running(pid):
-                    break
-                time.sleep(0.1)
-        if is_process_running(pid):
-            raise RuntimeError(f"Timer process {pid} did not stop")
 
     try:
         os.remove(PID_FILE)
