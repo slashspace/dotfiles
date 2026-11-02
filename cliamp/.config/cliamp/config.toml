@@ -6,7 +6,7 @@ initial_directory = "~/Music"
 visualizer = "Rain"
 vis_rows = 5
 
-theme = "osaka-jade"
+theme = "dracula"
 eq_preset = "Custom"
 eq = [-11, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 show_metadata = true
