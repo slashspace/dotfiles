@@ -1,0 +1,14 @@
+# rime_ice.schema.yaml 的定制: 通过 patch 机制覆盖, 不改动 rime-ice 本体文件
+patch:
+  # 自定义短语指向个人版文件 (custom_phrase_mine.txt 在 rime stow 包里管理),
+  # 上游 custom_phrase.txt 不参与编译, 升级雾凇拼音时无冲突
+  custom_phrase/user_dict: custom_phrase_mine
+
+  # 分号选第二候选, 单引号选第三候选 (仅候选菜单激活时生效, 不影响正常输入)
+  key_binder/bindings/+:
+    - { when: has_menu, accept: semicolon, send: 2 }
+    - { when: has_menu, accept: apostrophe, send: 3 }
+
+  # 数字后的符号直接上屏半角: 1.5 / 127.0.0.1 / v1.2.3
+  punctuator/digit_separators: ',.:'
+  punctuator/digit_separator_action: commit

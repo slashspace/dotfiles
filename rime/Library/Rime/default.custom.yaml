@@ -1,0 +1,4 @@
+# default.yaml 的定制: 通过 patch 机制覆盖, 不改动 rime-ice 本体文件
+patch:
+  # 候选词个数 (默认 5)
+  menu/page_size: 7

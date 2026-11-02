@@ -13,6 +13,7 @@ macOS dotfiles. Each top-level directory is a GNU Stow package whose contents mi
 | `starship` | `~/.config/starship` |
 | `herdr` | `~/.config/herdr` |
 | `opencode` | `~/.config/opencode` |
+| `rime` | `~/Library/Rime/squirrel.custom.yaml` |
 | `ghostty` | `~/.config/ghostty` |
 | `aerospace` | `~/.config/aerospace` |
 | `karabiner` | `~/.config/karabiner` |
@@ -33,7 +34,7 @@ brew bundle --file=~/dotfiles/Brewfile
 cd ~/dotfiles
 stow -R -t ~ zsh git sheldon nvim starship herdr opencode \
   ghostty aerospace karabiner sketchybar borders zed \
-  fastfetch atuin cliamp mactop
+  fastfetch atuin cliamp mactop rime
 ```
 
 `install.sh` does Xcode CLT, Homebrew, `brew bundle`, Sheldon lock, stow, and macOS defaults.

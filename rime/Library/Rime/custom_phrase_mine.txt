@@ -1,0 +1,68 @@
+# Rime table
+# coding: utf-8
+#@/db_name	custom_phrase_mine.txt
+#@/db_type	tabledb
+#
+# 自定义短语（个人版）
+# 格式以 Tab 分割：词汇<Tab>编码<Tab>权重(可选)
+# 本文件通过 rime_ice.custom.yaml 的 custom_phrase/user_dict 接入方案，
+# 上游 custom_phrase.txt 不参与编译。
+#
+# 注意：只建议固定"非完整拼音"的编码（如 js/ts/py），
+# 完整拼音的编码会影响造词。
+# 此行之后不能写注释
+
+# —— 沿用雾凇拼音的置顶单字 ——
+噷	hm
+呣	m
+呒	m
+
+有	u	3
+又	u	2
+由	u	1
+
+一	i	4
+以	i	3
+已	i	2
+亦	i	1
+
+一个	ig
+有个	ug
+是一个	sig
+有一个	uig
+有一个	uyig
+有一个	uyige
+有没有	umu
+有没有	umeiu
+又有	uu
+又又又	uuu
+又双叒叕	uuuu
+
+# —— 英文防纠错固定 ——
+go	go
+Golang	golang
+Hugo	hugo
+goto	goto
+domain	domain
+TODO	todo
+Dota	dota
+main	main
+Amazon	amazon
+NASA	nasa
+
+# —— 开发常用词 ——
+JavaScript	js	2
+TypeScript	ts	2
+Python	py	2
+Rust	rs	2
+GitHub	gh	2
+macOS	mac	2
+Aerospace	ax	2
+SketchyBar	sb	2
+Ghostty	gt	2
+Zed	zd	2
+
+# —— 个人信息（按需取消注释并填写）——
+# 你的邮箱	yx
+# 手机号	sj
+# 收货地址	dz

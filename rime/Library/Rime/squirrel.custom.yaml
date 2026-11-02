@@ -1,0 +1,38 @@
+# 鼠须管外观: Eldritch 配色, 横排候选, 与 bar / Zed 同款字体。
+# 通过 Rime 的 patch 机制覆盖上游配置, 不改动 rime-ice 本体文件。
+
+patch:
+  style:
+    color_scheme: eldritch
+    font_face: "JetBrainsMono Nerd Font"
+    font_point: 15
+    label_font_point: 12
+    comment_font_point: 12
+    inline_preedit: true
+    inline_candidate: false
+    candidate_list_layout: linear
+    memorize_size: true
+    corner_radius: 8
+    hilited_corner_radius: 0
+    border_height: -4
+    border_width: -4
+    line_spacing: 8
+    spacing: 8
+    shadow_size: 0
+    color_space: display_p3
+    # 非高亮候选行背景不膨胀, 否则首尾行会比中间行高
+    surrounding_extra_expansion: 0
+
+  preset_color_schemes:
+    eldritch:
+      name: "Eldritch"
+      author: "dingsheng"
+      back_color: 0xF01F1F1F
+      border_color: 0x663D3D3D
+      text_color: 0xFFEBFAFA
+      hilited_text_color: 0xFFA48CF2
+      candidate_text_color: 0xFFEBFAFA
+      label_color: 0xFFA48CF2
+      comment_text_color: 0xFFB7BFCE
+      hilited_candidate_text_color: 0xFFFFFFFF
+      hilited_candidate_back_color: 0xCC9071F4

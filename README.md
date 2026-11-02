@@ -19,6 +19,7 @@ dotfiles/
 ├── starship/       ~/.config/starship
 ├── herdr/          ~/.config/herdr
 ├── opencode/       ~/.config/opencode
+├── rime/             ~/Library/Rime (Squirrel theme)
 ├── ghostty/        ~/.config/ghostty
 ├── aerospace/      ~/.config/aerospace
 ├── karabiner/      ~/.config/karabiner
@@ -48,7 +49,7 @@ To link packages without the rest of the installer:
 cd ~/dotfiles
 stow -R -t ~ zsh git sheldon nvim starship herdr opencode \
   ghostty aerospace karabiner sketchybar borders zed \
-  fastfetch atuin cliamp mactop
+  fastfetch atuin cliamp mactop rime
 ```
 
 ## Theme
@@ -255,7 +256,7 @@ Managed via Homebrew in `Brewfile`.
 cd ~/dotfiles
 stow -D -t ~ zsh git sheldon nvim starship herdr opencode \
   ghostty aerospace karabiner sketchybar borders zed \
-  fastfetch atuin cliamp mactop
+  fastfetch atuin cliamp mactop rime
 ```
 
 ## License
