@@ -14,22 +14,22 @@ cliamp_item=(
   drawing=off
 )
 
-sketchybar --add item cliamp.prev center \
-           --set cliamp.prev "${cliamp_item[@]}" \
-                 icon= \
-                 click_script="$PLUGIN_DIR/cliamp.sh prev" \
-           --add item cliamp.play center \
+sketchybar --add item cliamp.next q \
+           --set cliamp.next "${cliamp_item[@]}" \
+                 icon= \
+                 click_script="$PLUGIN_DIR/cliamp.sh next" \
+           --add item cliamp.play q \
            --set cliamp.play "${cliamp_item[@]}" \
                  icon= \
                  script="$PLUGIN_DIR/cliamp.sh" \
                  updates=on \
                  update_freq=1 \
                  click_script="$PLUGIN_DIR/cliamp.sh toggle" \
-           --add item cliamp.next center \
-           --set cliamp.next "${cliamp_item[@]}" \
-                 icon= \
-                 click_script="$PLUGIN_DIR/cliamp.sh next" \
-           --add item cliamp.title center \
+           --add item cliamp.prev q \
+           --set cliamp.prev "${cliamp_item[@]}" \
+                 icon= \
+                 click_script="$PLUGIN_DIR/cliamp.sh prev" \
+           --add item cliamp.title e \
            --set cliamp.title \
                  icon.drawing=off \
                  background.drawing=off \
@@ -57,7 +57,7 @@ sketchybar --add item cliamp.prev center \
                  popup.background.corner_radius=0 \
                  popup.background.shadow.drawing=off \
                  popup.background.drawing=on \
-           --add item cliamp.lyric center \
+           --add item cliamp.lyric e \
            --set cliamp.lyric \
                  icon.drawing=off \
                  background.drawing=off \
