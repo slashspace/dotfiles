@@ -124,6 +124,28 @@ on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
   alt-shift-r = 'mode resize'
   # alt + shift + ; 进入 service 模式
   alt-shift-semicolon = 'mode service'
+  # alt + t 进入 timer 模式: 单键启动/停止计时器
+  alt-t = 'mode timer'
+
+# timer 模式: 按完 alt+t 后再按 p/d/w/1-6/s/x, esc 或 enter 返回 main
+[mode.timer.binding]
+  # 工作流: 🍅 番茄 25+5 循环 / 🧠 深度 52+17 循环 / 🧍 久坐 30+10 循环
+  p = 'exec-and-forget python3 ~/.config/sketchybar/plugins/timer.py workflow pomodoro'
+  d = 'exec-and-forget python3 ~/.config/sketchybar/plugins/timer.py workflow deep'
+  w = 'exec-and-forget python3 ~/.config/sketchybar/plugins/timer.py workflow sitstand'
+  # 单次计时: 1 / 5 / 10 / 25 / 30 / 60 分钟
+  1 = 'exec-and-forget python3 ~/.config/sketchybar/plugins/timer.py timer 60'
+  2 = 'exec-and-forget python3 ~/.config/sketchybar/plugins/timer.py timer 300'
+  3 = 'exec-and-forget python3 ~/.config/sketchybar/plugins/timer.py timer 600'
+  4 = 'exec-and-forget python3 ~/.config/sketchybar/plugins/timer.py timer 1500'
+  5 = 'exec-and-forget python3 ~/.config/sketchybar/plugins/timer.py timer 1800'
+  6 = 'exec-and-forget python3 ~/.config/sketchybar/plugins/timer.py timer 3600'
+  # 秒表
+  s = 'exec-and-forget python3 ~/.config/sketchybar/plugins/timer.py stopwatch'
+  # 停止
+  x = 'exec-and-forget python3 ~/.config/sketchybar/plugins/timer.py stop'
+  esc = 'mode main'
+  enter = 'mode main'
 
 # resize 模式: 按完 alt+shift+r后再按 h/j/k/l/b
 [mode.resize.binding]

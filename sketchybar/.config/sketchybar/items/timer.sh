@@ -25,14 +25,19 @@ custom=(
   label="Custom"
 )
 
-sit_30_10=(
-  click_script="sketchybar --set timer popup.drawing=toggle ; python3 ${PLUGIN_DIR}/timer.py sequence Sit:1800,Stand:600"
-  label="Sit-30-10"
+workflow_pomodoro=(
+  click_script="sketchybar --set timer popup.drawing=toggle ; python3 ${PLUGIN_DIR}/timer.py workflow pomodoro"
+  label="🍅 Pomodoro 25+5"
 )
 
-stand_10_30=(
-  click_script="sketchybar --set timer popup.drawing=toggle ; python3 ${PLUGIN_DIR}/timer.py sequence Stand:600,Sit:1800"
-  label="Stand-10-30"
+workflow_deep=(
+  click_script="sketchybar --set timer popup.drawing=toggle ; python3 ${PLUGIN_DIR}/timer.py workflow deep"
+  label="🧠 Deep 52+17"
+)
+
+workflow_sitstand=(
+  click_script="sketchybar --set timer popup.drawing=toggle ; python3 ${PLUGIN_DIR}/timer.py workflow sitstand"
+  label="🧍 Sit 30+10"
 )
 
 preset0=(
@@ -41,48 +46,38 @@ preset0=(
 )
 
 preset1=(
-  click_script="sketchybar --set timer popup.drawing=toggle ; python3 ${PLUGIN_DIR}/timer.py timer 120"
-  label="2 min"
-)
-
-preset2=(
-  click_script="sketchybar --set timer popup.drawing=toggle ; python3 ${PLUGIN_DIR}/timer.py timer 180"
-  label="3 min"
-)
-
-preset3=(
-  click_script="sketchybar --set timer popup.drawing=toggle ; python3 ${PLUGIN_DIR}/timer.py timer 240"
-  label="4 min"
-)
-
-preset4=(
   click_script="sketchybar --set timer popup.drawing=toggle ; python3 ${PLUGIN_DIR}/timer.py timer 300"
   label="5 min"
 )
 
-preset5=(
+preset2=(
   click_script="sketchybar --set timer popup.drawing=toggle ; python3 ${PLUGIN_DIR}/timer.py timer 600"
   label="10 min"
 )
 
-preset6=(
-  click_script="sketchybar --set timer popup.drawing=toggle ; python3 ${PLUGIN_DIR}/timer.py timer 1200"
-  label="20 min"
+preset3=(
+  click_script="sketchybar --set timer popup.drawing=toggle ; python3 ${PLUGIN_DIR}/timer.py timer 900"
+  label="15 min"
 )
 
-preset7=(
+preset4=(
+  click_script="sketchybar --set timer popup.drawing=toggle ; python3 ${PLUGIN_DIR}/timer.py timer 1500"
+  label="25 min"
+)
+
+preset5=(
   click_script="sketchybar --set timer popup.drawing=toggle ; python3 ${PLUGIN_DIR}/timer.py timer 1800"
   label="30 min"
 )
 
-preset8=(
-  click_script="sketchybar --set timer popup.drawing=toggle ; python3 ${PLUGIN_DIR}/timer.py timer 3600"
-  label="60 min"
+preset6=(
+  click_script="sketchybar --set timer popup.drawing=toggle ; python3 ${PLUGIN_DIR}/timer.py timer 2700"
+  label="45 min"
 )
 
-preset9=(
-  click_script="sketchybar --set timer popup.drawing=toggle ; python3 ${PLUGIN_DIR}/timer.py timer 7200"
-  label="120 min"
+preset7=(
+  click_script="sketchybar --set timer popup.drawing=toggle ; python3 ${PLUGIN_DIR}/timer.py timer 3600"
+  label="60 min"
 )
 
 sketchybar --add item timer left \
@@ -94,10 +89,12 @@ sketchybar --add item timer left \
   --set timer.stop "${stop[@]}" \
   --add item timer.custom popup.timer \
   --set timer.custom "${custom[@]}" \
-  --add item timer.sit_30_10 popup.timer \
-  --set timer.sit_30_10 "${sit_30_10[@]}" \
-  --add item timer.stand_10_30 popup.timer \
-  --set timer.stand_10_30 "${stand_10_30[@]}" \
+  --add item timer.workflow_pomodoro popup.timer \
+  --set timer.workflow_pomodoro "${workflow_pomodoro[@]}" \
+  --add item timer.workflow_deep popup.timer \
+  --set timer.workflow_deep "${workflow_deep[@]}" \
+  --add item timer.workflow_sitstand popup.timer \
+  --set timer.workflow_sitstand "${workflow_sitstand[@]}" \
   --add item timer.preset0 popup.timer \
   --set timer.preset0 "${preset0[@]}" \
   --add item timer.preset1 popup.timer \
@@ -113,8 +110,4 @@ sketchybar --add item timer left \
   --add item timer.preset6 popup.timer \
   --set timer.preset6 "${preset6[@]}" \
   --add item timer.preset7 popup.timer \
-  --set timer.preset7 "${preset7[@]}" \
-  --add item timer.preset8 popup.timer \
-  --set timer.preset8 "${preset8[@]}" \
-  --add item timer.preset9 popup.timer \
-  --set timer.preset9 "${preset9[@]}"
+  --set timer.preset7 "${preset7[@]}"

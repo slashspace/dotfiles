@@ -75,8 +75,27 @@ Apps land on a workspace by themselves: Zed on `0`, browsers on `1`, notes on `2
 | Send to the other monitor | `Alt+Shift+Tab` |
 | Tiles / accordion | `Alt+/`, `Alt+,` |
 | Resize | `Alt+Shift+r`, then `h` `j` `k` `l`, `b` to balance, `Esc` to leave |
+| Service mode | `Alt+Shift+;`, then `r` to flatten, `f` to float, `Esc` to leave |
 
 After editing the config, run `aerospace reload-config`.
+
+### Timer (SketchyBar)
+
+Click the stopwatch icon in the bar for the full menu. The faster way is `Alt+t` for the key-only mode; `Esc` or `Enter` leaves it:
+
+| Action | Key |
+|--------|-----|
+| 🍅 Pomodoro loop (25+5) | `p` |
+| 🧠 Deep-work loop (52+17) | `d` |
+| 🧍 Sit/stand loop (30+10, auto-stops after 20:00) | `w` |
+| One-shot: 1 / 5 / 10 / 25 / 30 / 60 min | `1`–`6` |
+| Stopwatch | `s` |
+| Stop | `x` |
+| Leave the mode | `Esc` or `Enter` |
+
+Workflows loop their phases automatically: the bar icon follows the phase (🍅 focus, ☕ break, 💻 sit, 🧍 stand), each phase end plays its own sound, and the countdown turns magenta for the last minute. In the final 10 seconds the focused window's border switches to a magenta glow and the icon blinks; the glow lingers a few seconds after time is up, then the border returns to its normal gradient.
+
+The terminal works too: `python3 ~/.config/sketchybar/plugins/timer.py timer <seconds>` or `... workflow pomodoro`. Workflow definitions (durations, icons, sounds) live at the top of that file.
 
 ### Ghostty
 
