@@ -129,24 +129,24 @@ on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
 
 # timer 模式: 按完 alt+t 后再按 p/d/w/1-6/s/x, esc 或 enter 返回 main
 [mode.timer.binding]
+  # 每个绑定执行后自动回 main 模式, 否则裸键会一直劫持系统输入
   # 工作流: 🍅 番茄 25+5 循环 / 🧠 深度 52+17 循环 / 🧍 久坐 30+10 循环
-  p = 'exec-and-forget python3 ~/.config/sketchybar/plugins/timer.py workflow pomodoro'
-  d = 'exec-and-forget python3 ~/.config/sketchybar/plugins/timer.py workflow deep'
-  w = 'exec-and-forget python3 ~/.config/sketchybar/plugins/timer.py workflow sitstand'
+  p = ['exec-and-forget python3 ~/.config/sketchybar/plugins/timer.py workflow pomodoro', 'mode main']
+  d = ['exec-and-forget python3 ~/.config/sketchybar/plugins/timer.py workflow deep', 'mode main']
+  w = ['exec-and-forget python3 ~/.config/sketchybar/plugins/timer.py workflow sitstand', 'mode main']
   # 单次计时: 1 / 5 / 10 / 25 / 30 / 60 分钟
-  1 = 'exec-and-forget python3 ~/.config/sketchybar/plugins/timer.py timer 60'
-  2 = 'exec-and-forget python3 ~/.config/sketchybar/plugins/timer.py timer 300'
-  3 = 'exec-and-forget python3 ~/.config/sketchybar/plugins/timer.py timer 600'
-  4 = 'exec-and-forget python3 ~/.config/sketchybar/plugins/timer.py timer 1500'
-  5 = 'exec-and-forget python3 ~/.config/sketchybar/plugins/timer.py timer 1800'
-  6 = 'exec-and-forget python3 ~/.config/sketchybar/plugins/timer.py timer 3600'
+  1 = ['exec-and-forget python3 ~/.config/sketchybar/plugins/timer.py timer 60', 'mode main']
+  2 = ['exec-and-forget python3 ~/.config/sketchybar/plugins/timer.py timer 300', 'mode main']
+  3 = ['exec-and-forget python3 ~/.config/sketchybar/plugins/timer.py timer 600', 'mode main']
+  4 = ['exec-and-forget python3 ~/.config/sketchybar/plugins/timer.py timer 1500', 'mode main']
+  5 = ['exec-and-forget python3 ~/.config/sketchybar/plugins/timer.py timer 1800', 'mode main']
+  6 = ['exec-and-forget python3 ~/.config/sketchybar/plugins/timer.py timer 3600', 'mode main']
   # 秒表
-  s = 'exec-and-forget python3 ~/.config/sketchybar/plugins/timer.py stopwatch'
+  s = ['exec-and-forget python3 ~/.config/sketchybar/plugins/timer.py stopwatch', 'mode main']
   # 停止
-  x = 'exec-and-forget python3 ~/.config/sketchybar/plugins/timer.py stop'
+  x = ['exec-and-forget python3 ~/.config/sketchybar/plugins/timer.py stop', 'mode main']
   esc = 'mode main'
   enter = 'mode main'
-
 # resize 模式: 按完 alt+shift+r后再按 h/j/k/l/b
 [mode.resize.binding]
   # 宽度 -50
