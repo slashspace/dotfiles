@@ -195,9 +195,6 @@ run = ['layout floating']
 if.app-id = 'com.apple.TextEdit'
 run = ['layout floating']
 [[on-window-detected]]
-if.app-name-regex-substring = 'Shottr'
-run = ['layout floating']
-[[on-window-detected]]
 if.app-id = 'com.fortinet.FortiClient '
 run = ['layout floating']
 [[on-window-detected]]
@@ -207,13 +204,13 @@ run = ['layout floating']
 if.app-id = 'com.apple.reminders'
 run = 'layout floating'
 [[on-window-detected]]
+if.app-id = 'com.anysphere.sand'
+run = 'layout floating'
+[[on-window-detected]]
 if.app-id = 'com.parallels.macvm'
 run = 'layout floating'
 [[on-window-detected]]
 if.app-name-regex-substring = 'Clash'
-run = 'layout floating'
-[[on-window-detected]]
-if.app-name-regex-substring = 'mojian'
 run = 'layout floating'
 [[on-window-detected]]
 if.app-name-regex-substring = 'app.podcast.cosmos'
@@ -242,9 +239,6 @@ run = "move-node-to-workspace 1"
 
 # 当打开 笔记软件时，移动到工作区 2
 [[on-window-detected]]
-if.app-id = 'notion.id'
-run = "move-node-to-workspace 2"
-[[on-window-detected]]
 if.app-id = 'md.obsidian'
 run = "move-node-to-workspace 2"
 [[on-window-detected]]
@@ -257,9 +251,6 @@ if.app-id = 'com.tencent.xinWeChat'
 run = "move-node-to-workspace 3"
 [[on-window-detected]]
 if.app-id = 'com.hnc.Discord'
-run = "move-node-to-workspace 3"
-[[on-window-detected]]
-if.app-id = 'com.tinyspeck.slackmacgap'
 run = "move-node-to-workspace 3"
 [[on-window-detected]]
 if.app-id = 'com.microsoft.teams2'
