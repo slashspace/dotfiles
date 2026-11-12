@@ -29,6 +29,7 @@ dotfiles/
 ├── fastfetch/      ~/.config/fastfetch
 ├── atuin/          ~/.config/atuin
 ├── cliamp/         ~/.config/cliamp
+├── yazi/           ~/.config/yazi
 └── mactop/         ~/.mactop
 ```
 
@@ -49,7 +50,7 @@ exec zsh
 cd ~/dotfiles
 stow -R -t ~ zsh git sheldon nvim starship herdr opencode \
   ghostty aerospace karabiner sketchybar borders zed \
-  fastfetch atuin cliamp mactop rime
+  fastfetch atuin cliamp yazi mactop rime
 ```
 
 ## 主题
@@ -211,6 +212,10 @@ brew install bjarneo/cliamp/cliamp
 
 偏好在 `cliamp/.config/cliamp/config.toml`，链接到 `~/.config/cliamp/config.toml`。听本地目录用 `cliamp ~/Music`。按 `q` 退出，按 `?` 看按键。`cliamp setup` 会改这个文件；如果写入了令牌，把值留在 `~/.zshrc.local` 里用 `${VAR}` 引用，不要把令牌提交进仓库。
 
+## Yazi
+
+终端文件管理器，在任意目录运行 `yazi`，按 `q` 退出。默认显示点开头的隐藏文件，按 `.` 可临时切换。配置在 `yazi/.config/yazi/yazi.toml`，链接到 `~/.config/yazi/yazi.toml`。
+
 ## fzf-git
 
 在 Git 仓库里按 `Ctrl+G`，选出文件、分支或提交。选中的名字会填进当前命令行。不在仓库里时，命令行会提示 `not a git repository`。新开一个 shell 后生效。
@@ -247,6 +252,7 @@ launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/homebrew.mxcl.sketchybar
 | Shell    | starship, sheldon, eza, bat, zoxide, atuin, fastfetch       |
 | 编辑器   | neovim, herdr, zed                                          |
 | 桌面     | aerospace, ghostty, karabiner-elements, sketchybar, borders |
+| 文件管理 | yazi                                                        |
 | 监控     | mactop                                                      |
 | 开发工具 | shellcheck, shfmt                                           |
 
@@ -256,7 +262,7 @@ launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/homebrew.mxcl.sketchybar
 cd ~/dotfiles
 stow -D -t ~ zsh git sheldon nvim starship herdr opencode \
   ghostty aerospace karabiner sketchybar borders zed \
-  fastfetch atuin cliamp mactop rime
+  fastfetch atuin cliamp yazi mactop rime
 ```
 
 ## License

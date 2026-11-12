@@ -29,6 +29,7 @@ dotfiles/
 ├── fastfetch/      ~/.config/fastfetch
 ├── atuin/          ~/.config/atuin
 ├── cliamp/         ~/.config/cliamp
+├── yazi/           ~/.config/yazi
 └── mactop/         ~/.mactop
 ```
 
@@ -49,7 +50,7 @@ To link packages without the rest of the installer:
 cd ~/dotfiles
 stow -R -t ~ zsh git sheldon nvim starship herdr opencode \
   ghostty aerospace karabiner sketchybar borders zed \
-  fastfetch atuin cliamp mactop rime
+  fastfetch atuin cliamp yazi mactop rime
 ```
 
 ## Theme
@@ -211,6 +212,10 @@ brew install bjarneo/cliamp/cliamp
 
 Preferences live in `cliamp/.config/cliamp/config.toml` and are linked to `~/.config/cliamp/config.toml`. Play a local folder with `cliamp ~/Music`. Press `q` to quit and `?` for keys. `cliamp setup` rewrites that file; if it inserts a token, keep the value in `~/.zshrc.local` as `${VAR}` and do not commit the token.
 
+## Yazi
+
+Terminal file manager. Run `yazi` in any directory; `q` quits. Dotfiles are shown by default — press `.` to toggle them for the session. Config lives in `yazi/.config/yazi/yazi.toml` and is linked to `~/.config/yazi/yazi.toml`.
+
 ## fzf-git
 
 Inside a Git repo, press `Ctrl+G` and pick files, branches, or commits. The selection is inserted into the current command line. Outside a repo the line says `not a git repository`. Open a new shell first.
@@ -247,6 +252,7 @@ Managed via Homebrew in `Brewfile`.
 | Shell | starship, sheldon, eza, bat, zoxide, atuin, fastfetch |
 | Editor | neovim, herdr, zed |
 | Desktop | aerospace, ghostty, karabiner-elements, sketchybar, borders |
+| File manager | yazi |
 | Monitor | mactop |
 | Dev tools | shellcheck, shfmt |
 
@@ -256,7 +262,7 @@ Managed via Homebrew in `Brewfile`.
 cd ~/dotfiles
 stow -D -t ~ zsh git sheldon nvim starship herdr opencode \
   ghostty aerospace karabiner sketchybar borders zed \
-  fastfetch atuin cliamp mactop rime
+  fastfetch atuin cliamp yazi mactop rime
 ```
 
 ## License

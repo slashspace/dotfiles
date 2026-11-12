@@ -26,6 +26,9 @@ brew "mactop"
 brew "neovim"
 brew "herdr"
 
+# File manager
+brew "yazi"
+
 # Helpers
 brew "jq"
 brew "switchaudio-osx"

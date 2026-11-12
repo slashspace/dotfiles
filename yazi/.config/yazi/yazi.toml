@@ -1,0 +1,6 @@
+# Yazi file manager config.
+# Docs: https://yazi-rs.github.io/docs/configuration/yazi
+
+[mgr]
+# Show dotfiles by default; press `.` in yazi to toggle at runtime.
+show_hidden = true

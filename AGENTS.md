@@ -23,6 +23,7 @@ macOS dotfiles. Each top-level directory is a GNU Stow package whose contents mi
 | `fastfetch` | `~/.config/fastfetch` |
 | `atuin` | `~/.config/atuin` |
 | `cliamp` | `~/.config/cliamp` |
+| `yazi` | `~/.config/yazi` |
 | `mactop` | `~/.mactop` |
 
 Root files (`install.sh`, `Brewfile`, README) are not packages. `.stow-local-ignore` lists them.
@@ -34,7 +35,7 @@ brew bundle --file=~/dotfiles/Brewfile
 cd ~/dotfiles
 stow -R -t ~ zsh git sheldon nvim starship herdr opencode \
   ghostty aerospace karabiner sketchybar borders zed \
-  fastfetch atuin cliamp mactop rime
+  fastfetch atuin cliamp yazi mactop rime
 ```
 
 `install.sh` does Xcode CLT, Homebrew, `brew bundle`, Sheldon lock, stow, and macOS defaults.
