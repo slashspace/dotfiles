@@ -168,7 +168,7 @@
     "show_branch_status_icon": true,
   },
   "status_bar": {
-    "show_active_file": true,
+    "show_active_file": false,
   },
   "toolbar": {
     "quick_actions": false,

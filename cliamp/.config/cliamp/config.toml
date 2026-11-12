@@ -10,7 +10,7 @@ theme = "dracula"
 eq_preset = "Custom"
 eq = [-11, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 show_metadata = true
-repeat = "One"
+repeat = "Off"
 shuffle = true
 [podcast]
 country = "cn"
