@@ -1,0 +1,26 @@
+{
+  "$schema": "https://opencode.ai/v2/cli.json",
+  // Keep your old leader (ctrl+o). Remap open.menu so it does not collide.
+  "keybinds": {
+    "leader": "ctrl+o",
+    "open.menu": "ctrl+shift+o",
+    "prompt.editor": "<leader>e",
+    "theme.switch": "<leader>t",
+    "terminal.toggle": "<leader>T",
+    "command.palette.show": "<leader>p",
+    "agent.list": "<leader>a",
+    "opencode.status": "<leader>s",
+    "session.list": "<leader>l",
+    "session.export": "<leader>x",
+    "session.compact": "<leader>c",
+    "messages.copy": "<leader>y",
+    "session.undo": "<leader>u",
+    "session.page.up": "pageup,ctrl+u",
+    "session.page.down": "pagedown,ctrl+d",
+    "session.interrupt": "escape",
+    "prompt.clear": "ctrl+c",
+  },
+  "leader": {
+    "timeout": 1500,
+  },
+}

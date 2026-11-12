@@ -1,83 +1,122 @@
 {
-  // "plugin": ["oh-my-openagent@latest"],
   "$schema": "https://opencode.ai/config.json",
-  // 自动更新
-  "autoupdate": true,
-  // 大仓库的 snapshot 索引本身开销很大，如果不需要 undo 功能可以关掉。
-  "snapshot": false,
 
-  "model": "zhipuai-coding-plan/glm-5.2",
-  // 只用于标题生成和摘要，关键指标是便宜
-  "small_model": "zhipuai-coding-plan/glm-4.5-air",
+  // Primary coding model (coding-plan). Title agent uses a cheap model below.
+  "model": "zhipuai-coding-plan/glm-5.3",
+  "default_agent": "build",
+  "update": "auto",
+  "share": "manual",
+  "shell": "/bin/zsh",
+
+  // Snapshot indexing is expensive on large repos; enable only if you need undo.
+  "snapshots": false,
+  "formatter": true,
 
   "compaction": {
     "auto": true,
-    // 删除旧的工具输出（tool results），这是最直接的 token 节省手段。上下文满了自动压缩时，旧的 tool result 会被裁掉，只保留摘要。
-    "prune": true,
-    "reserved": 10000,
+    "keep": { "tokens": 12000 },
+    "buffer": "15%",
   },
 
-  "agent": {
+  "tool_output": {
+    "max_lines": 2000,
+    "max_bytes": 51200,
+  },
+
+  "media": {
+    "image": {
+      "auto_resize": true,
+      "max_width": 2000,
+      "max_height": 2000,
+    },
+  },
+
+  "watcher": {
+    "ignore": [
+      "**/node_modules/**",
+      "**/.git/**",
+      "**/dist/**",
+      "**/build/**",
+      "**/coverage/**",
+      "**/.next/**",
+      "**/target/**",
+    ],
+  },
+
+  "agents": {
     "build": {
-      // 限制 agentic 迭代轮次，防止 agent 无限循环消耗 token。
       "steps": 25,
     },
-  },
-
-  "permission": {
-    "read": {
-      ".env": "allow",
-      ".env.*": "allow",
-      ".env-*": "allow",
-    },
-    "external_directory": "allow",
-    "bash": {
-      // "git add *": "ask",
-      // "git commit *": "ask",
-      "git push *": "ask",
-      "sudo *": "deny",
-      "rm -rf /": "deny",
-      "rm -rf /*": "deny",
-      "rm -rf ~": "deny",
-      "rm -rf ~/*": "deny",
-      ":(){:|:&};:": "deny",
+    // Replaces V1 small_model: cheap model for session titles
+    "title": {
+      "model": "zhipuai/glm-4.5-air",
     },
   },
 
-  // 每个工具的描述都占 system prompt token。不需要的工具直接关
-  "tools": {
-    "websearch": false,
-    "todowrite": false,
-  },
+  // Last matching rule wins. Prefer narrow shell allow/deny over hoping scanners catch everything.
+  "permissions": [
+    { "action": "read", "resource": ".env", "effect": "allow" },
+    { "action": "read", "resource": ".env.*", "effect": "allow" },
+    { "action": "read", "resource": ".env-*", "effect": "allow" },
+
+    { "action": "external_directory", "resource": "*", "effect": "allow" },
+
+    { "action": "websearch", "resource": "*", "effect": "deny" },
+
+    { "action": "shell", "resource": "git push *", "effect": "ask" },
+    { "action": "shell", "resource": "sudo *", "effect": "deny" },
+    { "action": "shell", "resource": "rm -rf /", "effect": "deny" },
+    { "action": "shell", "resource": "rm -rf /*", "effect": "deny" },
+    { "action": "shell", "resource": "rm -rf ~", "effect": "deny" },
+    { "action": "shell", "resource": "rm -rf ~/*", "effect": "deny" },
+    { "action": "shell", "resource": ":(){:|:&};:", "effect": "deny" },
+  ],
+
+  "policies": [
+    { "action": "tool.use", "resource": "shell:sudo *", "effect": "deny" },
+  ],
 
   "mcp": {
-    "context7": {
-      "type": "remote",
-      "url": "https://mcp.context7.com/mcp",
-      "headers": {
-        "CONTEXT7_API_KEY": "{env:CONTEXT7_API_KEY}",
+    "timeout": {
+      "catalog": 30000,
+      "execution": 60000,
+    },
+    "servers": {
+      "context7": {
+        "type": "remote",
+        "url": "https://mcp.context7.com/mcp",
+        "headers": {
+          "CONTEXT7_API_KEY": "{env:CONTEXT7_API_KEY}",
+        },
+      },
+      "github": {
+        "type": "local",
+        "command": ["npx", "-y", "@modelcontextprotocol/server-github"],
+        "environment": {
+          "GITHUB_TOKEN": "{env:GITHUB_TOKEN}",
+        },
+      },
+      "web-search-prime": {
+        "type": "remote",
+        "url": "https://open.bigmodel.cn/api/mcp/web_search_prime/mcp",
+        "headers": {
+          "Authorization": "{env:ZHIPU_API_KEY}",
+        },
+      },
+      "zai-mcp-server": {
+        "type": "local",
+        "command": ["npx", "-y", "@z_ai/mcp-server"],
+        "environment": {
+          "Z_AI_API_KEY": "{env:ZHIPU_API_KEY}",
+          "Z_AI_MODE": "ZHIPU",
+        },
       },
     },
-    "github": {
-      "type": "local",
-      "command": ["npx", "-y", "@modelcontextprotocol/server-github"],
-      "env": ["GITHUB_TOKEN"],
-    },
+  },
 
-    "web-search-prime": {
-      "type": "remote",
-      "url": "https://open.bigmodel.cn/api/mcp/web_search_prime/mcp",
-      "headers": {
-        "Authorization": "{env:ZHIPU_API_KEY}",
-      },
-    },
-    "zai-mcp-server": {
-      "type": "local",
-      "command": ["npx", "-y", "@z_ai/mcp-server"],
-      "environment": {
-        "Z_AI_API_KEY": "{env:ZHIPU_API_KEY}",
-        "Z_AI_MODE": "ZHIPU",
-      },
-    },
+  "experimental": {
+    // Todos off by default in V2; leave false unless you want todowrite.
+    "todo": false,
+    "background_compaction": true,
   },
 }
