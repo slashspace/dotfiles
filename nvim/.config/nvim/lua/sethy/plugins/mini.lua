@@ -1,6 +1,4 @@
 return {
-    -- Mini Nvim
-    {"echasnovski/mini.nvim", version = false },
     -- Surround
     {
         "echasnovski/mini.surround",

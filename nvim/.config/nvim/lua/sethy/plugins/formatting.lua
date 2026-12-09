@@ -38,7 +38,6 @@ return {
                 liquid = { "prettier" },
                 lua = { "stylua" },
                 markdown = { "mdformat","markdownlint-cli2","markdown-toc" },
-                -- python = { "black" },
             },
             format_on_save = {
                 timeout_ms = 1000,
@@ -56,9 +55,6 @@ return {
 				"--use-tabs",
 				"false",
 			},
-		}
-		conform.formatters.shfmt = {
-			prepend_args = { "-i", "4" },
 		}
 
 		vim.keymap.set({ "n", "v" }, "<leader>mp", function()

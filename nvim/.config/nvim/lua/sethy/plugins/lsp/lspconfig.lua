@@ -119,6 +119,9 @@ return {
                 "javascript",
                 "javascriptreact",
                 "less",
+                "sass",
+                "scss",
+                "svelte",
                 "typescriptreact",
             },
             init_options = {
@@ -131,20 +134,6 @@ return {
                 showSuggestionsAsSnippets = false,
                 syntaxProfiles = {},
                 variables = {},
-            },
-        })
-
-        -- emmet_ls
-        vim.lsp.config("emmet_ls", {
-            filetypes = {
-                "html",
-                "typescriptreact",
-                "javascriptreact",
-                "css",
-                "sass",
-                "scss",
-                "less",
-                "svelte",
             },
         })
 
@@ -270,7 +259,6 @@ return {
             "lua_ls",
             "cssls",
             "emmet_language_server",
-            "emmet_ls",
             "ts_ls",
             "gopls",
             "rust_analyzer",

@@ -4,15 +4,13 @@ return {
     -- fixes undefined globals
     {
         "folke/lazydev.nvim",
-        lazy = "VeryLazy",
-        priority = 1000,
+        ft = "lua",
         opts = {
             library = {
                 {
                     path = "${3rd}/plenary.nvim/lua",
-                    words = { "plenary" }
+                    words = { "plenary" },
                 },
-                { path = "LazyVim" },
             },
         },
     },
