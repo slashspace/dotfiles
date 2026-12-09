@@ -36,6 +36,11 @@ vim.keymap.set("n", "<leader>s", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><
 -- Executes shell command from in here making file executable
 vim.keymap.set("n", "<leader>X", "<cmd>!chmod +x %<CR>", { silent = true, desc = "makes file executable" })
 
+-- Agent stays in a terminal split. Herdr can hold the same command outside Neovim.
+vim.keymap.set("n", "<leader>ao", function()
+    vim.cmd("botright vsplit | terminal opencode")
+end, { desc = "Open opencode in a terminal split" })
+
 -- tab stuff
 vim.keymap.set("n", "<leader>to", "<cmd>tabnew<CR>")   --open new tab
 vim.keymap.set("n", "<leader>tx", "<cmd>tabclose<CR>") --close current tab

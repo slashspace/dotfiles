@@ -1,9 +1,9 @@
-# 鼠须管外观: Eldritch 配色, 横排候选, 与 bar / Zed 同款字体。
+# 鼠须管外观: linkarzu 配色, 横排候选, 与 bar / Zed 同款字体。
 # 通过 Rime 的 patch 机制覆盖上游配置, 不改动 rime-ice 本体文件。
 
 patch:
   style:
-    color_scheme: eldritch
+    color_scheme: linkarzu
     font_face: "JetBrainsMono Nerd Font"
     font_point: 15
     label_font_point: 12
@@ -24,15 +24,23 @@ patch:
     surrounding_extra_expansion: 0
 
   preset_color_schemes:
-    eldritch:
-      name: "Eldritch"
+    linkarzu:
+      name: "Linkarzu"
       author: "dingsheng"
       back_color: 0xF01F1F1F
       border_color: 0x663D3D3D
-      text_color: 0xFFEBFAFA
-      hilited_text_color: 0xFFA48CF2
-      candidate_text_color: 0xFFEBFAFA
-      label_color: 0xFFA48CF2
+      text_color: 0xFFFFFFFF
+      hilited_text_color: 0xFFF94DFF
+      candidate_text_color: 0xFFFFFFFF
+      label_color: 0xFF987AFB
       comment_text_color: 0xFFB7BFCE
-      hilited_candidate_text_color: 0xFFFFFFFF
-      hilited_candidate_back_color: 0xCC9071F4
+      hilited_candidate_text_color: 0xFF0A0A0A
+      hilited_candidate_back_color: 0xE6E9B3FD
+
+  app_options:
+    dev.zed.Zed:
+      ascii_mode: true
+      vim_mode: true
+    com.mitchellh.ghostty:
+      ascii_mode: true
+      vim_mode: true

@@ -8,20 +8,20 @@
       "space p f": "file_finder::Toggle",
       "space p s": "pane::DeploySearch",
       "ctrl-o p": "projects::OpenRecent",
-      "space e e": "workspace::ToggleRightDock"
-    }
+      "space e e": "workspace::ToggleRightDock",
+    },
   },
   {
     "context": "Editor && VimControl && !VimWaiting && !menu",
     "bindings": {
-      "ctrl-w z": "workspace::ToggleZoom"
-    }
+      "ctrl-w z": "workspace::ToggleZoom",
+    },
   },
   {
     "context": "Editor && vim_mode == insert && !VimWaiting && !menu ",
     "bindings": {
-      "ctrl-h": "editor::ShowSignatureHelp"
-    }
+      "ctrl-h": "editor::ShowSignatureHelp",
+    },
   },
   {
     "context": "Editor && vim_mode == normal && !VimWaiting && !menu ",
@@ -40,16 +40,16 @@
       "space s t": "tab_switcher::Toggle",
       "space f p": "projects::OpenRecent",
       "ctrl-o p": "projects::OpenRecent",
-      "ctrl-e h": "tab_switcher::ToggleAll"
-    }
+      "ctrl-e h": "tab_switcher::ToggleAll",
+    },
   },
   {
     "context": "Editor && vim_mode == visual && !VimWaiting && !menu ",
     "bindings": {
       "=": "editor::Format",
       "shift-j": "editor::MoveLineDown",
-      "shift-k": "editor::MoveLineUp"
-    }
+      "shift-k": "editor::MoveLineUp",
+    },
   },
   {
     "context": "Editor && (vim_mode == normal || vim_mode == visual) && !VimWaiting && !menu",
@@ -67,8 +67,8 @@
       "space c z": "workspace::ToggleCenteredLayout",
       "space m P": "markdown::OpenPreviewToTheSide",
       "space f p": "projects::OpenRecent",
-      "g f": "editor::OpenExcerpts"
-    }
+      "g f": "editor::OpenExcerpts",
+    },
   },
   {
     "context": "Editor",
@@ -76,8 +76,8 @@
       "ctrl-c": ["workspace::SendKeystrokes", "escape"],
       "ctrl-[": ["workspace::SendKeystrokes", "escape"],
       "ctrl-j": "menu::SelectNext",
-      "ctrl-k": "menu::SelectPrevious"
-    }
+      "ctrl-k": "menu::SelectPrevious",
+    },
   },
   {
     "context": "ProjectPanel && not_editing",
@@ -94,8 +94,8 @@
       "ctrl-l": "workspace::ActivatePaneRight",
       "ctrl-k": "workspace::ActivatePaneUp",
       "ctrl-j": "workspace::ActivatePaneDown",
-      "space": null
-    }
+      "space": null,
+    },
   },
   {
     "context": "Terminal",
@@ -104,13 +104,13 @@
       "ctrl-l": "workspace::ActivatePaneRight",
       "ctrl-k": "workspace::ActivatePaneUp",
       "ctrl-j": "workspace::ActivatePaneDown",
-      "ctrl-w f": "workspace::NewCenterTerminal"
-    }
+      "ctrl-w f": "workspace::NewCenterTerminal",
+    },
   },
   {
     "context": "(Editor && showing_completions)",
     "bindings": {
-      "ctrl-y": "editor::ConfirmCompletion"
-    }
-  }
+      "ctrl-y": "editor::ConfirmCompletion",
+    },
+  },
 ]

@@ -71,9 +71,11 @@ on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
 # See: https://nikitabobko.github.io/AeroSpace/guide#binding-modes
 # 'main' binding mode must be always presented
 [mode.main.binding]
-  # 切换显示模式: tiles(平铺)|accordion(手风琴)
+  # 切换显示模式: tiles(平铺)|accordion(手风琴)|floating(浮动)
   alt-slash = ['layout tiles horizontal vertical']
   alt-comma = ['layout accordion horizontal vertical']
+  # 当前窗口 浮动 <-> 平铺 一键互切 (注意顺序: tiling 在前才能双向切换)
+  alt-f = ['layout tiling floating']
 
   # 聚焦到 h(左)|j(下)|k(上)|l(右)
   alt-h = 'focus left'

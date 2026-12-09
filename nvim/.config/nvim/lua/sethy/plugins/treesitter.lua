@@ -14,7 +14,13 @@ return {
                 "gitignore", "query", "vimdoc", "c", "java", "rust", "ron",
             }
 
-            treesitter.install(ensure_installed)
+            local installed = treesitter.get_installed()
+            local missing = vim.tbl_filter(function(lang)
+                return not vim.tbl_contains(installed, lang)
+            end, ensure_installed)
+            if #missing > 0 then
+                treesitter.install(missing)
+            end
 
             -- Safe FileType autocmd for highlighting + indentation
             vim.api.nvim_create_autocmd("FileType", {

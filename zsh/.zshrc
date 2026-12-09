@@ -130,7 +130,10 @@ if command -v fzf &>/dev/null; then
   export FZF_ALT_C_COMMAND='fd --type=d --hidden --strip-cwd-prefix --exclude .git'
   export FZF_DEFAULT_OPTS=" \
     --height=90% --reverse --border=rounded --padding=1 \
-    --bind=ctrl-j:down,ctrl-k:up"
+    --bind=ctrl-j:down,ctrl-k:up \
+    --color=bg:#0a0a0a,bg+:#1f1f1f,fg:#ffffff,fg+:#ffffff,hl:#37f499,hl+:#04d1f9 \
+    --color=info:#b7bfce,prompt:#37f499,pointer:#f94dff,marker:#37f499,spinner:#f94dff \
+    --color=header:#987afb,border:#3d3d3d,gutter:#0a0a0a,query:#ffffff,separator:#525252"
 
   fzf_git_setup
 
@@ -186,3 +189,9 @@ fi
 export BUN_INSTALL="$HOME/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
 [[ -s "$BUN_INSTALL/_bun" ]] && source "$BUN_INSTALL/_bun"
+
+# >>> grok installer >>>
+export PATH="$HOME/.grok/bin:$PATH"
+fpath=(~/.grok/completions/zsh $fpath)
+autoload -Uz compinit && compinit -C
+# <<< grok installer <<<

@@ -6,12 +6,12 @@ initial_directory = "~/Music"
 visualizer = "Rain"
 vis_rows = 5
 
-theme = "dracula"
+theme = "linkarzu"
 eq_preset = "Custom"
 eq = [-11, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 show_metadata = true
-repeat = "Off"
-shuffle = true
+repeat = "One"
+shuffle = false
 [podcast]
 country = "cn"
 

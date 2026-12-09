@@ -15,19 +15,19 @@ return {
 
                 -- Keymaps
                 opts.desc = "Show LSP references"
-                vim.keymap.set("n", "gR", "<cmd>Telescope lsp_references<CR>", opts)
+                vim.keymap.set("n", "gR", function() require("snacks").picker.lsp_references() end, opts)
 
                 opts.desc = "Go to declaration"
                 vim.keymap.set("n", "gD", vim.lsp.buf.declaration, opts)
 
                 opts.desc = "Show LSP definitions"
-                vim.keymap.set("n", "gd", "<cmd>Telescope lsp_definitions<CR>", opts)
+                vim.keymap.set("n", "gd", function() require("snacks").picker.lsp_definitions() end, opts)
 
                 opts.desc = "Show LSP implementations"
-                vim.keymap.set("n", "gi", "<cmd>Telescope lsp_implementations<CR>", opts)
+                vim.keymap.set("n", "gi", function() require("snacks").picker.lsp_implementations() end, opts)
 
                 opts.desc = "Show LSP type definitions"
-                vim.keymap.set("n", "gt", "<cmd>Telescope lsp_type_definitions<CR>", opts)
+                vim.keymap.set("n", "gt", function() require("snacks").picker.lsp_type_definitions() end, opts)
 
                 opts.desc = "See available code actions"
                 vim.keymap.set({ "n", "v" }, "<leader>vca", function() vim.lsp.buf.code_action() end, opts)
@@ -47,6 +47,8 @@ return {
 
                 opts.desc = "Show signature help"
                 vim.keymap.set("i", "<C-h>", function() vim.lsp.buf.signature_help() end, opts)
+
+                vim.lsp.inlay_hint.enable(true, { bufnr = ev.buf })
             end,
         })
 
@@ -177,6 +179,15 @@ return {
                         includeInlayParameterNameHints = "all",
                         includeInlayVariableTypeHints = true,
                     },
+                },
+            },
+        })
+
+        -- rust_analyzer. Clippy matches Zed. Inlay hints are enabled on attach.
+        vim.lsp.config("rust_analyzer", {
+            settings = {
+                ["rust-analyzer"] = {
+                    check = { command = "clippy" },
                 },
             },
         })

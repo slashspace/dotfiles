@@ -7,6 +7,13 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
+  "cli_default_open_behavior": "existing_window",
+  "markdown_preview": {
+    "code_font_family": "Comic Mono",
+    "font_family": "Comic Mono"
+  },
+  "agent_buffer_font_family": "Comic Mono",
+  "icon_theme": "JetBrains New UI Icons (Dark)",
   "format_on_save": "on",
   "hard_tabs": false,
   "auto_indent": "preserve_indent",
@@ -14,7 +21,7 @@
   "extend_comment_on_newline": false,
   "document_folding_ranges": "off",
   "diff_view_style": "split",
-  "ui_font_family": "IBM Plex Mono",
+  "ui_font_family": "Comic Mono",
   "agent": {
     "dock": "left",
     "default_model": {
@@ -25,51 +32,16 @@
     "favorite_models": [],
     "model_parameters": [],
   },
-  "language_models": {
-    "openai_compatible": {
-      "ZHIPU": {
-        "api_url": "https://open.bigmodel.cn/api/coding/paas/v4",
-        "available_models": [
-          {
-            "name": "glm-5.2",
-            "max_tokens": 200000,
-            "max_output_tokens": 32000,
-            "max_completion_tokens": 200000,
-            "capabilities": {
-              "tools": true,
-              "images": false,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": true,
-              "chat_completions": true,
-              "interleaved_reasoning": false,
-            },
-          },
-        ],
-      },
-    },
-  },
   "agent_servers": {
-    "cursor": {
+    "opencode-v2": {
       "default_config_options": {
-        "model": "grok-4.7",
+        "model": "zhipuai-coding-plan/glm-5.3-flash",
       },
       "type": "registry",
     },
-    "opencode": {
+    "cursor": {
       "default_config_options": {
-        "effort": "high",
-        "mode": "build",
-        "model": "zhipuai-coding-plan/glm-5.3-flash",
-      },
-      "favorite_config_option_values": {
-        "model": [
-          "zhipuai-coding-plan/glm-4.7",
-          "zhipuai-coding-plan/glm-5.1",
-          "zhipuai-coding-plan/glm-4.5-air",
-          "zhipuai-coding-plan/glm-5v-turbo",
-          "zhipuai-coding-plan/glm-4.6v",
-          "zhipuai-coding-plan/glm-5.2",
-        ],
+        "model": "grok-4.7",
       },
       "type": "registry",
     },
@@ -88,33 +60,6 @@
     },
   },
 
-  "context_servers": {
-    "mcp-server-context7": {
-      "enabled": true,
-      "remote": false,
-      "settings": {
-        "context7_api_key": "",
-      },
-    },
-    "chrome-devtools-mcp-zed": {
-      "enabled": true,
-      "remote": false,
-      "settings": {},
-    },
-    "neon": {
-      "url": "https://mcp.neon.tech/mcp",
-    },
-    "cloudflare": {
-      "url": "https://mcp.cloudflare.com/mcp",
-    },
-    "cloudflare-bindings": {
-      "url": "https://bindings.mcp.cloudflare.com/mcp",
-    },
-    "cloudflare-docs": {
-      "url": "https://docs.mcp.cloudflare.com/mcp",
-    },
-  },
-
   // ---------------- 样式/行为 --------------------
   "vim_mode": true,
   "vim": {
@@ -127,7 +72,7 @@
     "enabled": true,
     "delay_ms": 400,
   },
-  "buffer_font_family": "MonoLisa Nerd Font Mono",
+  "buffer_font_family": "Comic Mono",
   "buffer_line_height": "comfortable",
   "buffer_font_size": 14.0,
   "outline_panel": {
@@ -141,6 +86,7 @@
     "dock": "right",
   },
   "terminal": {
+    "font_family": "Comic Mono",
     "flexible": true,
     "scrollbar": {
       "show": "auto",
@@ -161,13 +107,14 @@
     "status_style": "label_color",
     "default_width": 400.0,
   },
-  "theme": "Polycarbonate Eldritch",
+  "theme": "Linkarzu",
   "title_bar": {
     "show_user_menu": false,
     // "show_menus": true,
     "show_branch_status_icon": true,
   },
   "status_bar": {
+    // "experimental.show": false,
     "show_active_file": false,
   },
   "toolbar": {
@@ -175,7 +122,7 @@
     "breadcrumbs": false,
   },
   "tab_bar": {
-    // "show_nav_history_buttons": false,
+    "show_nav_history_buttons": false,
   },
   "project_panel": {
     "dock": "right",
@@ -200,7 +147,7 @@
     "min_line_number_digits": 0,
     "folds": false,
     "runnables": false,
-    "line_numbers": false,
+    "line_numbers": true,
   },
   "indent_guides": {
     "background_coloring": "disabled",
@@ -242,8 +189,20 @@
       "initialization_options": {
         "check": {
           "command": "clippy",
+          "ignore": [
+            "unused_imports",
+            "unused_variables",
+            "unused_must_use",
+            "dead_code",
+          ],
         },
       },
     },
+  },
+  "inlay_hints": {
+    "enabled": true,
+    "show_type_hints": true,
+    "show_parameter_hints": true,
+    "show_other_hints": true,
   },
 }

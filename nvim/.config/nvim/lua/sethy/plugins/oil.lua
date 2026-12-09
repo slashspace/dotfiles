@@ -25,6 +25,10 @@ return {
 		vim.keymap.set("n", "-", "<CMD>Oil<CR>", { desc = "Open parent directory" })
 		-- open parent dir in float window
 		vim.keymap.set("n", "<leader>-", require("oil").toggle_float)
+		vim.keymap.set("n", "<leader>ee", "<CMD>Oil<CR>", { desc = "Open directory" })
+		vim.keymap.set("n", "<leader>ef", function()
+			require("oil").open(vim.fn.expand("%:p:h"))
+		end, { desc = "Open directory of current file" })
 
         vim.api.nvim_create_autocmd("FileType", {
             pattern = "oil", -- Adjust if Oil uses a specific file type identifier

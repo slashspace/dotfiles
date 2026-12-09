@@ -24,6 +24,7 @@ brew "mactop"
 
 # Editor / multiplexer
 brew "neovim"
+brew "tree-sitter-cli"
 brew "herdr"
 
 # File manager

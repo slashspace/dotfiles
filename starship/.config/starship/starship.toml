@@ -1,7 +1,6 @@
 # Prompt shape from linkarzu's active Starship config.
 # Colors are linkarzu-colors. The private logo glyph is omitted.
 format = """
-$username\
 $hostname\
 $time\
 $directory\
@@ -31,14 +30,11 @@ time_format = '%y/%m/%d'
 disabled = true
 
 [username]
-style_user = 'bold #987afb'
-style_root = 'bold white'
-format = '[$user]($style).@.'
-show_always = true
+disabled = true
 
 [hostname]
 ssh_only = true
-format = '[$hostname](bold #37f499)'
+format = '[$hostname](bold #37f499) '
 
 [directory]
 style = 'bold #04d1f9'

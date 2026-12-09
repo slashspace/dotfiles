@@ -6,8 +6,8 @@ onboarding = false
 # Missing also shows onboarding; set false after you've chosen. onboarding = false
 
 [theme]
-# Follow Ghostty's palette, so this tracks whichever Polycarbonate theme is active.
-# Herdr colors are opaque hex or fully transparent. They cannot do Zed's faint white wash.
+# Panels stay transparent and follow Ghostty. Text colors are linkarzu.
+# Herdr colors are opaque hex or fully transparent.
 name = "terminal"
 auto_switch = false
 
@@ -16,12 +16,13 @@ panel_bg = "transparent"
 sidebar_bg = "transparent"
 surface0 = "transparent"
 surface1 = "transparent"
-# Polycarbonate sha1 neutrals. `surface_dim` is the active-tab label and the sidebar rule.
-# `text` is the active workspace and agent name. Inactive labels stay on the dimmer gray.
+# `text` is the active workspace and agent name.
+# `surface_dim` is the active-tab label and the sidebar rule.
+# `subtext0` is the inactive label.
 accent = "transparent"
-surface_dim = "#a6a5a0"
-text = "#bfbdb6"
-subtext0 = "#8c8b88"
+surface_dim = "#37f499"
+text = "#ffffff"
+subtext0 = "#b7bfce"
 selection_bg = "transparent"
 active_row_bg = "transparent"
 

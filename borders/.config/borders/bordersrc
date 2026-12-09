@@ -1,15 +1,15 @@
 #!/bin/bash
-# JankyBorders. Active gradient echoes the bar green and the Eldritch purples.
+# JankyBorders. Active border is the linkarzu cursor color.
 
 set -euo pipefail
 
-# "active_color=gradient(top_left=0xff37f499,bottom_right=0xfff265b5)"
+# "active_color=gradient(top_left=0xff37f499,bottom_right=0xfff94dff)"
 # brew services restart borders
 
 options=(
   "style=round"
   "hidpi=on"
-  "active_color=0xfff265b5"
+  "active_color=0xfff94dff"
   "inactive_color=0x00000000"
   "width=8.0"
 )

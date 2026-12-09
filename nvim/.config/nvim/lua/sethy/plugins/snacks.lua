@@ -20,6 +20,11 @@ return {
             input = {
                 enabled = true,
             },
+            -- Project tree. Oil stays the directory editor, so this does not replace netrw.
+            explorer = {
+                enabled = true,
+                replace_netrw = false,
+            },
             quickfile = {
                 enabled = true,
                 exclude = { "latex" },
@@ -153,7 +158,12 @@ return {
             { "<leader>rN", function() require("snacks").rename.rename_file() end, desc = "Fast Rename Current File" },
             { "<leader>dB", function() require("snacks").bufdelete() end, desc = "Delete or Close Buffer  (Confirm)" },
 
-            -- Snacks Picker
+            -- Snacks Picker. This is the only finder.
+            { "<leader>pf", function() require("snacks").picker.files() end, desc = "Find files" },
+            { "<leader>ps", function() require("snacks").picker.grep() end, desc = "Live grep" },
+            { "<leader>pgf", function() require("snacks").picker.git_files() end, desc = "Find files in git root" },
+            { "<leader>pcf", function() require("snacks").picker.files({ cwd = vim.fn.expand("~/dotfiles/nvim/.config/nvim") }) end, desc = "Find files in nvim config" },
+            { "<leader>pr", function() require("snacks").picker.recent() end, desc = "Recent files" },
             { "<leader>pws", function() require("snacks").picker.grep_word() end, desc = "Search Visual selection or Word", mode = { "n", "x" } },
             { "<leader>pk", function() require("snacks").picker.keymaps({ layout = "ivy" }) end, desc = "Search Keymaps (Snacks Picker)" },
 
@@ -161,8 +171,8 @@ return {
             { "<leader>gbr", function() require("snacks").picker.git_branches({ layout = "select" }) end, desc = "Pick and Switch Git Branches" },
 
             -- Other Utils
-            { "<leader>th" , function() require("snacks").picker.colorschemes({ layout = "ivy" }) end, desc = "Pick Color Schemes"},
             { "<leader>vh", function() require("snacks").picker.help() end, desc = "Help Pages" },
+            { "<leader>ep", function() require("snacks").explorer() end, desc = "Project explorer" },
         }
     },
     -- NOTE: todo comments w/ snacks

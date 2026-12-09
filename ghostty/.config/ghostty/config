@@ -1,16 +1,17 @@
 # By default Reload config with shft + cmd + ,
+# theme = Cutie Pro
 # Active theme. Alternatives live next to this file in themes/.
 # config-file = themes/polycarbonate-gruvbox-dark
-# config-file = themes/linkarzu
-config-file = themes/polycarbonate-eldritch
+config-file = themes/linkarzu
+# config-file = themes/polycarbonate-eldritch
 # config-file = themes/polycarbonate-ayu-dark
 # config-file = themes/polycarbonate-one-dark
 
 # macos-glass-clear keeps the wallpaper's luminance, so the sun stays brighter than the text.
-background-opacity = 0.7
-background-blur = 20
+# background-opacity = 0.7
+# background-blur = 20
 
-font-family = MonoLisa Variable
+font-family = Comic Mono
 font-size = 15
 
 custom-shader = shaders/bloom025.glsl

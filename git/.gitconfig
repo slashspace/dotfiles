@@ -11,6 +11,7 @@
   l = log --oneline --graph --all
   d = diff
   ds = diff --staged
+	kb = !git --git-dir=\"$HOME/git/dingyi-kb.git\"
 [include]
   # Set your name and email in ~/.gitconfig.local
   path = ~/.gitconfig.local
