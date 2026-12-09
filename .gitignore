@@ -25,6 +25,8 @@ cliamp/.config/cliamp/cliamp.sock.pid
 cliamp/.config/cliamp/history.toml
 cliamp/.config/cliamp/favorites.toml
 cliamp/.config/cliamp/favorites.toml.lock
+cliamp/.config/cliamp/*.lock
+cliamp/.config/cliamp/bookmarks_migrated
 cliamp/.config/cliamp/resume.json
 .playwright
 .playwright-cli
