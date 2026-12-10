@@ -24,18 +24,23 @@ patch:
     surrounding_extra_expansion: 0
 
   preset_color_schemes:
+    # 色值是 0xAABBGGRR。选中项用主题绿底、深色字，序号用紫，注释用灰。
     linkarzu:
       name: "Linkarzu"
       author: "dingsheng"
-      back_color: 0xF01F1F1F
-      border_color: 0x663D3D3D
+      back_color: 0xFF141414
+      border_color: 0xFF3D3D3D
       text_color: 0xFFFFFFFF
-      hilited_text_color: 0xFFF94DFF
+      hilited_text_color: 0xFF99F437
+      hilited_back_color: 0x00000000
       candidate_text_color: 0xFFFFFFFF
-      label_color: 0xFF987AFB
-      comment_text_color: 0xFFB7BFCE
+      candidate_back_color: 0x00000000
+      label_color: 0xFFFB7A98
+      comment_text_color: 0xFFCEBFB7
       hilited_candidate_text_color: 0xFF0A0A0A
-      hilited_candidate_back_color: 0xE6E9B3FD
+      hilited_candidate_back_color: 0xFF99F437
+      hilited_candidate_label_color: 0xFF0A0A0A
+      hilited_comment_text_color: 0xFF292929
 
   app_options:
     dev.zed.Zed:

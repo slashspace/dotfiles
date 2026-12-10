@@ -3,7 +3,7 @@
 export TRANSPARENT=0x00000000
 
 # Linkarzu. WHITE is the primary label, GREY is the inactive one.
-# SketchyBar reads this file when it starts, so a new appearance needs a restart.
+# SketchyBar reads this file when it starts. plugins/appearance-watch.py reloads the bar when macOS posts an appearance change.
 if defaults read -g AppleInterfaceStyle >/dev/null 2>&1; then
   export WHITE=0xffffffff
   export GREY=0xffb7bfce

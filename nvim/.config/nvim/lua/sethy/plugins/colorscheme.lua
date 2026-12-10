@@ -5,6 +5,7 @@ return {
         lazy = false,
         priority = 1000,
         config = function()
+            local function apply()
             local light = require("sethy.appearance").is_light()
             vim.o.background = light and "light" or "dark"
             require("eldritch").setup({
@@ -118,6 +119,19 @@ return {
                     for _, heading in ipairs(headings) do
                         hl["Headline" .. heading[1] .. "Fg"] = { fg = heading[2], bold = true }
                         hl["Headline" .. heading[1] .. "Bg"] = { fg = light and "#eef1f5" or "#0a0a0a", bg = heading[2], bold = true }
+                    end
+                end,
+            })
+            vim.cmd.colorscheme("eldritch")
+            end
+            apply()
+            require("sethy.appearance").watch()
+            vim.api.nvim_create_autocmd("User", {
+                pattern = "AppearanceChanged",
+                callback = function()
+                    apply()
+                    if type(_G.dotfiles_markdown_headings) == "function" then
+                        _G.dotfiles_markdown_headings()
                     end
                 end,
             })

@@ -5,6 +5,7 @@ return {
 		local lualine = require("lualine")
 		local lazy_status = require("lazy.status") -- to configure lazy pending updates count
 
+        local function apply()
         local light = require("sethy.appearance").is_light()
         local colors = light and {
             bg = "#eef1f5",
@@ -104,5 +105,11 @@ return {
 				},
 			},
 		})
+        end
+        apply()
+        vim.api.nvim_create_autocmd("User", {
+            pattern = "AppearanceChanged",
+            callback = apply,
+        })
 	end,
 }
