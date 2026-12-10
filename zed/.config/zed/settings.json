@@ -107,7 +107,11 @@
     "status_style": "label_color",
     "default_width": 400.0,
   },
-  "theme": "Linkarzu",
+  "theme": {
+    "mode": "system",
+    "light": "Linkarzu Light",
+    "dark": "Linkarzu"
+  },
   "title_bar": {
     "show_user_menu": false,
     // "show_menus": true,

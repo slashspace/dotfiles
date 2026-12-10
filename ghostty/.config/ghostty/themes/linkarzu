@@ -9,6 +9,8 @@ cursor-text = #0a0a0a
 selection-background = #3d3d3d
 selection-foreground = #ffffff
 
+split-divider-color = #525252
+
 # black
 palette = 0=#0a0a0a
 palette = 8=#e58f2a

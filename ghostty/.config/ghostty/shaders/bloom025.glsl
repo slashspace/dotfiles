@@ -36,6 +36,7 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
   vec2 uv = fragCoord.xy / iResolution.xy;
 
   vec4 color = texture(iChannel0, uv);
+  float base = lum(color);
 
   vec2 step = vec2(1.414) / iResolution.xy;
 
@@ -43,8 +44,11 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
     vec3 s = samples[i];
     vec4 c = texture(iChannel0, uv + s.xy * step);
     float l = lum(c);
-    if (l > 0.2) {
-      color += l * s.z * c * 0.025;
+    // Spill only onto darker pixels. A paper background is already bright,
+    // so it must not accumulate more light.
+    float spill = l - base;
+    if (spill > 0.25) {
+      color += spill * s.z * c * 0.025;
     }
   }
 

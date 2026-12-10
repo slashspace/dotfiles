@@ -5,7 +5,12 @@
 export ZSH_COMPDUMP="$HOME/.cache/zsh/zcompdump-$ZSH_VERSION"
 export EDITOR=nvim
 export VISUAL=nvim
-export STARSHIP_CONFIG="$HOME/.config/starship/starship.toml"
+# Starship follows the macOS appearance. A new shell picks up a change.
+if defaults read -g AppleInterfaceStyle >/dev/null 2>&1; then
+  export STARSHIP_CONFIG="$HOME/.config/starship/starship.toml"
+else
+  export STARSHIP_CONFIG="$HOME/.config/starship/starship-light.toml"
+fi
 
 # --- Atuin (shell history). Bind Ctrl-R after vi-mode loads. ---
 export ATUIN_NOBIND="true"
@@ -128,12 +133,15 @@ if command -v fzf &>/dev/null; then
   export FZF_DEFAULT_COMMAND='fd --hidden --strip-cwd-prefix --exclude .git'
   export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
   export FZF_ALT_C_COMMAND='fd --type=d --hidden --strip-cwd-prefix --exclude .git'
+  if defaults read -g AppleInterfaceStyle >/dev/null 2>&1; then
+    fzf_colors="bg:#0a0a0a,bg+:#1f1f1f,fg:#ffffff,fg+:#ffffff,hl:#37f499,hl+:#04d1f9,info:#b7bfce,prompt:#37f499,pointer:#f94dff,marker:#37f499,spinner:#f94dff,header:#987afb,border:#3d3d3d,gutter:#0a0a0a,query:#ffffff,separator:#525252"
+  else
+    fzf_colors="bg:#eef1f5,bg+:#e0e6ee,fg:#1c2128,fg+:#1c2128,hl:#0c7a40,hl+:#0c6e88,info:#5c6672,prompt:#0c7a40,pointer:#a832a0,marker:#0c7a40,spinner:#a832a0,header:#5b3fd4,border:#c9d1db,gutter:#eef1f5,query:#1c2128,separator:#8b939f"
+  fi
   export FZF_DEFAULT_OPTS=" \
     --height=90% --reverse --border=rounded --padding=1 \
     --bind=ctrl-j:down,ctrl-k:up \
-    --color=bg:#0a0a0a,bg+:#1f1f1f,fg:#ffffff,fg+:#ffffff,hl:#37f499,hl+:#04d1f9 \
-    --color=info:#b7bfce,prompt:#37f499,pointer:#f94dff,marker:#37f499,spinner:#f94dff \
-    --color=header:#987afb,border:#3d3d3d,gutter:#0a0a0a,query:#ffffff,separator:#525252"
+    --color=$fzf_colors"
 
   fzf_git_setup
 

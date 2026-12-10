@@ -5,7 +5,18 @@ return {
 		local lualine = require("lualine")
 		local lazy_status = require("lazy.status") -- to configure lazy pending updates count
 
-        local colors = {
+        local light = require("sethy.appearance").is_light()
+        local colors = light and {
+            bg = "#eef1f5",
+            surface = "#e4e9ef",
+            fg = "#1c2128",
+            grey = "#5c6672",
+            green = "#0c7a40",
+            cyan = "#0c6e88",
+            purple = "#5b3fd4",
+            red = "#c44550",
+            yellow = "#8a6400",
+        } or {
             bg = "#0a0a0a",
             surface = "#1f1f1f",
             fg = "#ffffff",
@@ -65,7 +76,7 @@ return {
             path = 0,
         }
 
-        local branch = {'branch', icon = {'', color={fg='#04d1f9'}}, '|'}
+        local branch = {'branch', icon = {'', color={fg=colors.cyan}}, '|'}
 
 
 		lualine.setup({
@@ -85,7 +96,7 @@ return {
                         -- cond = require("noice").api.statusline.mode.has,
 						lazy_status.updates,
 						cond = lazy_status.has_updates,
-						color = { fg = "#f1fc79" },
+						color = { fg = colors.yellow },
 					},
 					-- { "encoding",},
 					-- { "fileformat" },

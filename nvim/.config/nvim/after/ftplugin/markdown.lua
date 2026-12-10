@@ -432,13 +432,14 @@ vim.keymap.set("n", "<leader>h6", function() toggle_heading(6) end, { buffer = t
 -- highlights for markdown files to render highlights properly
 -- thx to Linkarzu for this
 
-local color1_bg = "#fca6ff"
-local color2_bg = "#987afb"
-local color3_bg = "#04d1f9"
-local color4_bg = "#37f499"
-local color5_bg = "#f1fc79"
-local color6_bg = "#f16c75"
-local color_fg = "#0a0a0a"
+local light = vim.o.background == "light"
+local color1_bg = light and "#a832a0" or "#fca6ff"
+local color2_bg = light and "#5b3fd4" or "#987afb"
+local color3_bg = light and "#0c6e88" or "#04d1f9"
+local color4_bg = light and "#0c7a40" or "#37f499"
+local color5_bg = light and "#8a6400" or "#f1fc79"
+local color6_bg = light and "#c44550" or "#f16c75"
+local color_fg = light and "#eef1f5" or "#0a0a0a"
 
 vim.cmd(
     string.format([[highlight @markup.heading.1.markdown cterm=bold gui=bold guifg=%s guibg=%s]], color_fg, color1_bg)

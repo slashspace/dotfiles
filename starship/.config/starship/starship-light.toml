@@ -1,0 +1,54 @@
+# Same prompt as starship.toml, with the Linkarzu Light inks.
+format = """
+$hostname\
+$time\
+$directory\
+$git_branch\
+$git_status\
+$character
+"""
+
+[character]
+success_symbol = '[❯❯❯❯](bold #0c7a40)'
+error_symbol = '[XXXX](bold #c44550)'
+vicmd_symbol = '[❮❮❮❮](bold #a832a0)'
+
+[battery]
+disabled = true
+
+[gcloud]
+disabled = true
+
+[time]
+style = 'bold #5b3fd4'
+disabled = false
+format = '\[[$time]($style)\] '
+time_format = '%y/%m/%d'
+
+[kubernetes]
+disabled = true
+
+[username]
+disabled = true
+
+[hostname]
+ssh_only = true
+format = '[$hostname](bold #0c7a40) '
+
+[directory]
+style = 'bold #0c6e88'
+truncation_length = 0
+truncate_to_repo = false
+format = '[$path]($style) '
+
+[git_branch]
+style = 'bold #8a6400'
+format = '[$symbol$branch]($style) '
+
+[git_status]
+style = 'bold #c44550'
+format = '([$all_status$ahead_behind]($style))'
+
+[ruby]
+detect_variables = []
+detect_files = ['Gemfile', '.ruby-version']
