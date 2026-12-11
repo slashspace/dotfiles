@@ -2,7 +2,6 @@ return {
     {
         "NvChad/nvim-colorizer.lua",
         dependencies = { "nvim-treesitter/nvim-treesitter" },
-        opts = {},
         config = function()
             local colorizer = require("colorizer")
 

@@ -25,15 +25,8 @@ vim.keymap.set("x", "p", [["_dP]])
 vim.keymap.set("i", "<C-c>", "<Esc>")
 vim.keymap.set("n", "<C-c>", ":nohl<CR>", { desc = "Clear search hl", silent = true })
 
--- Replace the word cursor is on globally
-vim.keymap.set("n", "<leader>sr", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]], { desc = "Replace word under cursor" })
 -- Executes shell command from in here making file executable
 vim.keymap.set("n", "<leader>X", "<cmd>!chmod +x %<CR>", { silent = true, desc = "makes file executable" })
-
--- Agent stays in a terminal split. Herdr can hold the same command outside Neovim.
-vim.keymap.set("n", "<leader>ao", function()
-    vim.cmd("botright vsplit | terminal opencode")
-end, { desc = "Open opencode in a terminal split" })
 
 local function cycle_buffer(step)
     local buffers = vim.tbl_filter(function(buf)

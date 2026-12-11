@@ -16,7 +16,7 @@ return {
                         theme = {
                             activeBorderColor = { "#37f499", "bold" },
                             inactiveBorderColor = { "#525252" },
-                            searchingActiveBorderColor = { "#f1fc79", "bold" },
+                            searchingActiveBorderColor = { "#9ad900", "bold" },
                             optionsTextColor = { "#04d1f9" },
                             selectedLineBgColor = { "#3d3d3d" },
                             inactiveViewSelectedLineBgColor = { "#1f1f1f" },
@@ -69,6 +69,12 @@ return {
                     "node_modules",
                     "dist",
                     "build",
+                },
+                -- Dot directories are part of this repo. Gitignored files stay hidden.
+                sources = {
+                    files = { hidden = true },
+                    grep = { hidden = true },
+                    explorer = { hidden = true },
                 },
                 formatters = {
                     file = {

@@ -432,30 +432,12 @@ vim.keymap.set("n", "<leader>h6", function() toggle_heading(6) end, { buffer = t
 -- highlights for markdown files to render highlights properly
 -- thx to Linkarzu for this
 
-local color1_bg = "#fca6ff"
-local color2_bg = "#987afb"
-local color3_bg = "#04d1f9"
-local color4_bg = "#37f499"
-local color5_bg = "#f1fc79"
-local color6_bg = "#f16c75"
-local color_fg = "#0a0a0a"
-
-vim.cmd(
-    string.format([[highlight @markup.heading.1.markdown cterm=bold gui=bold guifg=%s guibg=%s]], color_fg, color1_bg)
-)
-vim.cmd(
-    string.format([[highlight @markup.heading.2.markdown cterm=bold gui=bold guifg=%s guibg=%s]], color_fg, color2_bg)
-)
-vim.cmd(
-    string.format([[highlight @markup.heading.3.markdown cterm=bold gui=bold guifg=%s guibg=%s]], color_fg, color3_bg)
-)
-vim.cmd(
-    string.format([[highlight @markup.heading.4.markdown cterm=bold gui=bold guifg=%s guibg=%s]], color_fg, color4_bg)
-)
-vim.cmd(
-    string.format([[highlight @markup.heading.5.markdown cterm=bold gui=bold guifg=%s guibg=%s]], color_fg, color5_bg)
-)
-vim.cmd(
-    string.format([[highlight @markup.heading.6.markdown cterm=bold gui=bold guifg=%s guibg=%s]], color_fg, color6_bg)
-)
+local heading_bgs = { "#987afb", "#37f499", "#04d1f9", "#fca6ff", "#9ad900", "#e58f2a" }
+for level, bg in ipairs(heading_bgs) do
+    vim.api.nvim_set_hl(0, "@markup.heading." .. level .. ".markdown", {
+        fg = "#0d1116",
+        bg = bg,
+        bold = true,
+    })
+end
 

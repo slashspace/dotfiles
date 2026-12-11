@@ -7,20 +7,22 @@ return {
 
         local colors = {
             bg = "#0a0a0a",
-            surface = "#1f1f1f",
+            surface = "#0a0a0a",
             fg = "#ffffff",
             grey = "#b7bfce",
             green = "#37f499",
             cyan = "#04d1f9",
             purple = "#987afb",
-            red = "#f16c75",
-            yellow = "#f1fc79",
+            red = "#e58f2a",
+            yellow = "#9ad900",
+            error = "#f16c75",
+            warn = "#f1fc79",
         }
 		local my_lualine_theme = {
 			normal = {
 				a = { fg = colors.bg, bg = colors.green, gui = "bold" },
 				b = { fg = colors.fg, bg = colors.surface },
-				c = { fg = colors.grey, bg = colors.surface },
+				c = { fg = colors.fg, bg = colors.surface },
 			},
 			insert = {
 				a = { fg = colors.bg, bg = colors.cyan, gui = "bold" },
@@ -46,51 +48,69 @@ return {
 		}
 
         local mode = {
-            'mode',
-            fmt = function(str)
-                return '' .. str
-            end,
+            "mode",
+            separator = { right = "" },
         }
 
         local diff = {
-            'diff',
+            "diff",
             colored = true,
-            symbols = { added = ' ', modified = ' ', removed = ' ' }, -- changes diff symbols
-            -- cond = hide_in_width,
+            symbols = { added = " ", modified = " ", removed = " " },
         }
 
         local filename = {
             'filename',
             file_status = true,
-            path = 0,
+            path = 1,
         }
 
-        local branch = {'branch', icon = {'', color={fg='#04d1f9'}}, '|'}
+        local diagnostics = {
+            "diagnostics",
+            sources = { "nvim_diagnostic" },
+            sections = { "error", "warn", "info", "hint" },
+            symbols = { error = " ", warn = " ", info = " ", hint = "󰠠 " },
+            colored = true,
+            update_in_insert = false,
+            always_visible = false,
+            diagnostics_color = {
+                error = { fg = colors.error },
+                warn = { fg = colors.warn },
+                info = { fg = colors.cyan },
+                hint = { fg = colors.green },
+            },
+        }
+
+        local branch = {
+            "branch",
+            icon = { "", color = { fg = "#04d1f9" } },
+            separator = { right = "" },
+        }
 
 
 		lualine.setup({
             icons_enabled = true,
 			options = {
 				theme = my_lualine_theme,
-				component_separators = { left = "|", right = "|" },
-				section_separators = { left = "|", right = "" },
+				component_separators = { left = "", right = "" },
+				section_separators = { left = "", right = "" },
 			},
 			sections = {
                 lualine_a = { mode },
                 lualine_b = { branch },
-                lualine_c = { diff, filename },
+                lualine_c = { diff, filename, diagnostics },
 				lualine_x = {
 					{
-                        -- require("noice").api.statusline.mode.get,
-                        -- cond = require("noice").api.statusline.mode.has,
 						lazy_status.updates,
 						cond = lazy_status.has_updates,
-						color = { fg = "#f1fc79" },
+						color = { fg = colors.yellow },
 					},
-					-- { "encoding",},
-					-- { "fileformat" },
 					{ "filetype" },
 				},
+				lualine_y = {
+					{ "progress", separator = " ", padding = { left = 1, right = 0 } },
+					{ "location", padding = { left = 0, right = 1 } },
+				},
+				lualine_z = {},
 			},
 		})
 	end,

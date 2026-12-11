@@ -12,8 +12,7 @@
       "space f t": "workspace::NewCenterTerminal",
       "space s g": "pane::DeploySearch",
       "space s w": "pane::DeploySearch",
-      "space e": "workspace::ToggleRightDock",
-      "space a o": ["task::Spawn", { "task_name": "opencode" }]
+      "space e": "workspace::ToggleRightDock"
     }
   },
   {
@@ -80,7 +79,6 @@
       "space -": "pane::SplitDown",
       "space w d": "pane::CloseActiveItem",
       "space w m": "workspace::ToggleZoom",
-      "space a o": ["task::Spawn", { "task_name": "opencode" }],
       "space 1": ["pane::ActivateItem", 0],
       "space 2": ["pane::ActivateItem", 1],
       "space 3": ["pane::ActivateItem", 2],

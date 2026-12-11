@@ -43,7 +43,6 @@ Neovim 的日常用法在 `nvim/.config/nvim/USAGE.md`。
 | 移动行 | `Alt-j` / `Alt-k` | 同样 |
 | 跳转 | `s` 两个字符，`S` 按语法节点 | |
 | 前 9 个标签 | | `Space 1` … `Space 9` |
-| OpenCode | `Space a o` | `Space a o` |
 | 内联提示 | `Space u h` | `Space u h` |
 | 光标上一个 / 下一个位置 | `Ctrl-o` / `Ctrl-i` | 同样 |
 
@@ -99,7 +98,7 @@ Zed 的 `K` 在键位文件里写成 `shift-k`，按下去就是 Shift 加 k。
 | | `ss` | 当前文件的符号 | 都有 |
 | | `sk` | 搜键位 | Neovim |
 | | `sh` | 帮助 | Neovim |
-| | `sr` | 替换当前词，改完回车 | Neovim |
+| | `sr` | 在项目里替换。光标下的词会填进搜索框，右边能预览 | Neovim |
 | | `sR` | 恢复上一次搜索 | Neovim |
 | | `st` / `sT` | 待办 / 待办里的 FIXME | Neovim |
 | | `gs` | 切换 Git 分支 | Neovim |
@@ -132,7 +131,6 @@ Zed 的 `K` 在键位文件里写成 `shift-k`，按下去就是 Shift 加 k。
 | | `d` | 关闭 | Neovim |
 | `b` | `bd` | 关掉当前缓冲 | Neovim |
 | 数字 | `1`–`9` | 当前窗格里的前几个标签 | Zed |
-| `a` | `ao` | 打开 OpenCode | 都有 |
 | `u` | `uh` | 开关 inlay hints | 都有 |
 | `x` | `xx` / `xX` | 工作区 / 当前文件的诊断列表 | Neovim |
 | | `xt` | 待办列表 | Neovim |
@@ -142,8 +140,6 @@ Zed 的 `K` 在键位文件里写成 `shift-k`，按下去就是 Shift 加 k。
 当前文件里搜索用 `/`，`n` / `N` 到下一处和上一处，光标保持在屏幕中间。普通模式 `Ctrl-c` 清掉搜索高亮。
 
 项目树 `Space e` 里：`a` 新建（以 `/` 结尾是文件夹），`r` 改名，`d` 删除。`Tab` 多选后 `m` 移动、`c` 复制。
-
-`Space a o` 在 Neovim 里是右下角的终端分割，直接跑 `opencode`。Zed 里会新建一个终端并运行同一个命令。
 
 补全菜单自己弹出。保存会自动格式化。Rust 用 clippy 检查。语言服务器没起来时，`:LspRestart` 重启它，`:Mason` 查看安装。
 
