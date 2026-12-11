@@ -1,5 +1,9 @@
 {
   "$schema": "https://opencode.ai/v2/cli.json",
+  "theme": {
+    "name": "linkarzu",
+    "mode": "dark"
+  },
   // Keep your old leader (ctrl+o). Remap open.menu so it does not collide.
   "keybinds": {
     "leader": "ctrl+o",
@@ -23,4 +27,5 @@
   "leader": {
     "timeout": 1500,
   },
+  "animations": true,
 }

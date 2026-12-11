@@ -11,7 +11,7 @@ return {
             local ensure_installed = {
                 "json", "javascript", "typescript", "tsx", "go", "yaml", "html", "css", "python",
                 "http", "prisma", "svelte", "graphql", "bash", "vim", "dockerfile",
-                "gitignore", "query", "vimdoc", "c", "java", "rust", "ron",
+                "gitignore", "query", "vimdoc", "c", "java", "rust", "ron", "regex",
             }
 
             local installed = treesitter.get_installed()

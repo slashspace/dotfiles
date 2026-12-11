@@ -2,10 +2,13 @@ local opts = { noremap = true, silent = true }
 
 vim.g.mapleader = " "
 
-vim.keymap.set("n", "<leader><leader>", function() vim.cmd("so") end)
-
-vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv", { desc = "moves lines down in visual selection" })
-vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv", { desc = "moves lines up in visual selection" })
+-- Line moves use Alt so visual J still joins lines.
+vim.keymap.set("n", "<A-j>", "<cmd>execute 'move .+' . v:count1<cr>==", { desc = "Move line down" })
+vim.keymap.set("n", "<A-k>", "<cmd>execute 'move .-' . (v:count1 + 1)<cr>==", { desc = "Move line up" })
+vim.keymap.set("i", "<A-j>", "<esc><cmd>m .+1<cr>==gi", { desc = "Move line down" })
+vim.keymap.set("i", "<A-k>", "<esc><cmd>m .-2<cr>==gi", { desc = "Move line up" })
+vim.keymap.set("v", "<A-j>", ":<C-u>execute \"'<,'>move '>+\" . v:count1<cr>gv=gv", { desc = "Move selection down" })
+vim.keymap.set("v", "<A-k>", ":<C-u>execute \"'<,'>move '<-\" . (v:count1 + 1)<cr>gv=gv", { desc = "Move selection up" })
 
 vim.keymap.set("n", "J", "mzJ`z")
 vim.keymap.set("n", "<C-d>", "<C-d>zz", { desc = "move down in buffer with cursor centered" })
@@ -19,20 +22,11 @@ vim.keymap.set("v", ">", ">gv", opts)
 -- paste over selection without loosing yanked
 vim.keymap.set("x", "p", [["_dP]])
 
--- leader d delete wont remember as yanked/clipboard when delete pasting
-vim.keymap.set({ "n", "v" }, "<leader>d", [["_d]])
-
 vim.keymap.set("i", "<C-c>", "<Esc>")
 vim.keymap.set("n", "<C-c>", ":nohl<CR>", { desc = "Clear search hl", silent = true })
 
--- format built in
-vim.keymap.set("n", "<leader>f", vim.lsp.buf.format)
-
--- prevent x delete from registering when next paste
-vim.keymap.set("n", "x", '"_x', opts)
-
 -- Replace the word cursor is on globally
-vim.keymap.set("n", "<leader>s", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]], { desc = "Replace word cursor is on globally" })
+vim.keymap.set("n", "<leader>sr", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]], { desc = "Replace word under cursor" })
 -- Executes shell command from in here making file executable
 vim.keymap.set("n", "<leader>X", "<cmd>!chmod +x %<CR>", { silent = true, desc = "makes file executable" })
 
@@ -41,35 +35,55 @@ vim.keymap.set("n", "<leader>ao", function()
     vim.cmd("botright vsplit | terminal opencode")
 end, { desc = "Open opencode in a terminal split" })
 
--- tab stuff
-vim.keymap.set("n", "<leader>to", "<cmd>tabnew<CR>")   --open new tab
-vim.keymap.set("n", "<leader>tx", "<cmd>tabclose<CR>") --close current tab
-vim.keymap.set("n", "<leader>tn", "<cmd>tabn<CR>")     --go to next
-vim.keymap.set("n", "<leader>tp", "<cmd>tabp<CR>")     --go to pre
-vim.keymap.set("n", "<leader>tf", "<cmd>tabnew %<CR>") --open current tab in new tab
+local function cycle_buffer(step)
+    local buffers = vim.tbl_filter(function(buf)
+        return vim.bo[buf].buflisted and vim.bo[buf].buftype == ""
+    end, vim.api.nvim_list_bufs())
+    if #buffers == 0 then
+        return
+    end
+    local current = vim.api.nvim_get_current_buf()
+    local index
+    for i, buf in ipairs(buffers) do
+        if buf == current then
+            index = i
+            break
+        end
+    end
+    local target = index
+        and buffers[((index - 1 + step) % #buffers) + 1]
+        or (step > 0 and buffers[1] or buffers[#buffers])
+    if target ~= current then
+        vim.api.nvim_set_current_buf(target)
+    end
+end
 
---split management
-vim.keymap.set("n", "<leader>sv", "<C-w>v", { desc = "Split window vertically" })
--- split window vertically
-vim.keymap.set("n", "<leader>sh", "<C-w>s", { desc = "Split window horizontally" })
--- split window horizontally
-vim.keymap.set("n", "<leader>se", "<C-w>=", { desc = "Make splits equal size" }) -- make split windows equal width & height
--- close current split window
-vim.keymap.set("n", "<leader>sx", "<cmd>close<CR>", { desc = "Close current split" })
+vim.keymap.set("n", "]b", function() cycle_buffer(1) end, { desc = "Next buffer" })
+vim.keymap.set("n", "[b", function() cycle_buffer(-1) end, { desc = "Previous buffer" })
+
+vim.keymap.set("n", "<leader><tab><tab>", "<cmd>tabnew<CR>", { desc = "New tab" })
+vim.keymap.set("n", "<leader><tab>d", "<cmd>tabclose<CR>", { desc = "Close tab" })
+vim.keymap.set("n", "<leader><tab>]", "<cmd>tabnext<CR>", { desc = "Next tab" })
+vim.keymap.set("n", "<leader><tab>[", "<cmd>tabprevious<CR>", { desc = "Previous tab" })
+
+vim.keymap.set("n", "<leader>|", "<C-w>v", { desc = "Split window right" })
+vim.keymap.set("n", "<leader>-", "<C-w>s", { desc = "Split window below" })
+vim.keymap.set("n", "<leader>wd", "<C-w>c", { desc = "Close window" })
+
+vim.keymap.set("n", "<leader>ft", function()
+    vim.cmd("botright split | terminal")
+end, { desc = "Open terminal" })
+
+vim.keymap.set("n", "<leader>l", "<cmd>Lazy<cr>", { desc = "Lazy" })
 
 -- Copy filepath to the clipboard
-vim.keymap.set("n", "<leader>fp", function()
+vim.keymap.set("n", "<leader>fy", function()
     local filePath = vim.fn.expand("%:~")
     vim.fn.setreg("+", filePath)
     print("File path copied to clipboard: " .. filePath)
 end, { desc = "Copy file path to clipboard" })
 
--- restart 
+-- restart
 vim.keymap.set("n", "<leader>re", "<cmd>restart<cr>", {
     desc = "Restart Neovim (:restart)",
 })
-
-vim.keymap.set("n", "<leader>lr", function()
-    vim.cmd("lsp restart")
-    vim.notify("LSP restarted", vim.log.levels.INFO)
-end, { desc = "Restart LSP" })

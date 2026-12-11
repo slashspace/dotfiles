@@ -48,7 +48,7 @@ exec zsh
 
 ```bash
 cd ~/dotfiles
-stow -R -t ~ zsh git sheldon nvim starship herdr opencode \
+stow -R -t ~ zsh git sheldon nvim starship herdr opencode lazygit \
   ghostty aerospace karabiner sketchybar borders zed \
   fastfetch atuin cliamp yazi mactop rime
 ```
@@ -61,7 +61,7 @@ Neovim 当前配色是 solarized-osaka。Starship 使用 `solarized_osaka` 调�
 
 ## 常用命令
 
-Neovim 和 Zed 的 leader 都是 `Space`。`Space p f` 表示先按空格，再按 `p`，再按 `f`。写成 `Ctrl+h` 的才是同时按住。
+Neovim 和 Zed 的 leader 都是 `Space`。`Space f f` 表示先按空格，再按 `f`，再按 `f`。写成 `Ctrl+h` 的才是同时按住。
 
 ### 窗口（AeroSpace）
 
@@ -128,36 +128,34 @@ Neovim 和 Zed 的 leader 都是 `Space`。`Space p f` 表示先按空格，再�
 
 ### Neovim 和 Zed
 
-都是普通模式。Neovim 忘了键就按 `Space p k` 搜索。Zed 按 `Space`、`g` 或 `z` 后停半秒，会列出下一键。
+都是普通模式。Neovim 忘了键就按 `Space s k` 搜索。完整键位在 `KEYMAP.md`。Neovim 的日常用法在 `nvim/.config/nvim/USAGE.md`。Zed 按 `Space`、`g` 或 `z` 后停半秒，会列出下一键。
 
 | 动作 | Neovim | Zed |
 |------|--------|-----|
-| 找文件 | `Space p f` | `Space p f` |
-| 搜文本 | `Space p s` | `Space p s` |
-| 最近文件 | `Space p r` | `Ctrl+o` 然后 `p`，或 `Space f p` |
-| 当前目录 | `-` | |
-| 文件树 | `Space e e` | `Space e e` 开关右侧栏 |
-| 悬浮文档 | `K` | `Shift+k` |
-| 函数签名 | 插入模式 `Ctrl+h` | 插入模式 `Ctrl+h` |
-| 定义 | `g d` | `g d`；`Space v` 在分屏里打开 |
-| 引用 | `g R` | `g r` |
-| 重命名 | `Space r n` | `Space r n` |
-| 代码动作 | `Space v c a` | `Space v c a` |
-| 格式化 | `Space m p` | `Space m p` |
-| 诊断 | `Space x w` | `g ]` / `g [` |
+| 找文件 | `Space Space` 或 `Space f f` | 同样 |
+| 搜文本 | `Space /` 或 `Space s g` | 同样 |
+| 最近文件 / 项目 | `Space f r` / `Space f p` | `Space f r` 已打开的标签 / `Space f p` |
+| 文件树 | `Space e` | `Space e` 开关右侧栏 |
+| 悬浮文档 | `K` | `K` |
+| 函数签名 | 插入模式 `Ctrl+s` 或 `Ctrl+h` | 同样 |
+| 定义 / 引用 | `g d` / `g r r` | 同样 |
+| 重命名 / 代码动作 | `Space c r` / `Space c a` | 同样 |
+| 格式化 | `Space c f` | `Space c f` |
+| 诊断 | `]d` `[d`，列表是 `Space x x` | `]d` `[d` |
 | 折叠切换 | `za` | `z a` |
 | 折起 / 展开 | `zc` / `zo` | `z c` / `z o` |
 | 全折 / 全开 | `zM` / `zR` | `z Shift+m` / `z Shift+r` |
 | 半页下/上 | `Ctrl+d` / `Ctrl+u` | |
+| 光标上一个 / 下一个位置 | `Ctrl+o` / `Ctrl+i` | 同样 |
 | 清除搜索高亮 | `Ctrl+c` | |
-| 窗格 左/下/上/右 | `Ctrl+w` 然后 `h` `j` `k` `l` | `Ctrl+h` `j` `k` `l` |
-| 竖分 / 横分 | `Space s v` / `Space s h` | |
-| 分屏等宽 / 关掉 | `Space s e` / `Space s x` | |
-| 终端 | | `Ctrl+w` 然后 `f` |
-| 行移动 | 可视模式 `J` / `K` | 可视模式 `Shift+j` / `Shift+k` |
-| 所有标签 | | `Ctrl+e` 然后 `h` |
-| Harpoon | `Space a` 标记，`Ctrl+y` `Ctrl+i` `Ctrl+n` `Ctrl+s` 跳到 1–4 | |
-| lazygit / 撤销历史 | `Space l g` / `Space u` | |
+| 窗格 左/下/上/右 | `Ctrl+h` `j` `k` `l` | 同样 |
+| 左右分 / 上下分 | `Space \|` / `Space -` | 同样 |
+| 关掉分屏 / 最大化 | `Space w d` / `Space w m` | 同样 |
+| 终端 | `Space f t` | `Space f t` |
+| 行移动 | `Alt+j` / `Alt+k` | 同样 |
+| 标签 1–9 | | `Space 1`–`9` 切标签 |
+| 跳转 | `s` 再打两个字符，`S` 按语法节点 | |
+| lazygit | `Space g g` 开关，里面 `q` 退出 | |
 
 Zed 文件树里：`a` 新建文件，`A` 新建目录，`r` 改名，`d` 删除，`q` 关掉。折叠要先把 `settings.json` 里的 `document_folding_ranges` 从 `off` 改成 `always`。
 
@@ -165,7 +163,7 @@ Zed 普通模式里，一个键后面还登记了「再按一键」的组合，�
 
 | 按键 | 后面是什么 |
 |------|------------|
-| `Space` | 找文件、文件树、格式化、重命名 |
+| `Space` | 找文件、文件树、代码、Git、窗口 |
 | `g` | 跳转、引用、诊断 |
 | `z` | 折叠、把光标滚到上/中/下 |
 | `Ctrl+w` | 分屏、焦点 |

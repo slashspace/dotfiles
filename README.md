@@ -48,7 +48,7 @@ To link packages without the rest of the installer:
 
 ```bash
 cd ~/dotfiles
-stow -R -t ~ zsh git sheldon nvim starship herdr opencode \
+stow -R -t ~ zsh git sheldon nvim starship herdr opencode lazygit \
   ghostty aerospace karabiner sketchybar borders zed \
   fastfetch atuin cliamp yazi mactop rime
 ```
@@ -61,7 +61,7 @@ Neovim's active colorscheme is solarized-osaka. Starship uses the `solarized_osa
 
 ## Daily keys
 
-Neovim and Zed share `Space` as leader. `Space p f` means Space, then `p`, then `f`. A `+` means hold the keys together.
+Neovim and Zed share `Space` as leader. `Space f f` means Space, then `f`, then `f`. A `+` means hold the keys together.
 
 ### Windows (AeroSpace)
 
@@ -128,36 +128,34 @@ The prefix is the default `Ctrl+b`.
 
 ### Neovim and Zed
 
-Both are normal mode. In Neovim, `Space p k` searches every keymap. In Zed, wait half a second after `Space`, `g`, or `z` and the next keys are listed.
+Both are normal mode. In Neovim, `Space s k` searches every keymap. The full list is `KEYMAP.md`. Daily Neovim use is `nvim/.config/nvim/USAGE.md`. In Zed, wait half a second after `Space`, `g`, or `z` and the next keys are listed.
 
 | Action | Neovim | Zed |
 |--------|--------|-----|
-| Find file | `Space p f` | `Space p f` |
-| Search text | `Space p s` | `Space p s` |
-| Recent files | `Space p r` | `Ctrl+o` then `p`, or `Space f p` |
-| Current directory | `-` | |
-| File tree | `Space e e` | `Space e e` toggles the right dock |
-| Hover | `K` | `Shift+k` |
-| Signature help | `Ctrl+h` in insert | `Ctrl+h` in insert |
-| Definition | `g d` | `g d`; `Space v` opens it in a split |
-| References | `g R` | `g r` |
-| Rename | `Space r n` | `Space r n` |
-| Code action | `Space v c a` | `Space v c a` |
-| Format | `Space m p` | `Space m p` |
-| Diagnostics | `Space x w` | `g ]` / `g [` |
+| Find file | `Space Space` or `Space f f` | same |
+| Search text | `Space /` or `Space s g` | same |
+| Recent files / projects | `Space f r` / `Space f p` | `Space f r` open tabs / `Space f p` |
+| File tree | `Space e` | `Space e` toggles the right dock |
+| Hover | `K` | `K` |
+| Signature help | `Ctrl+s` or `Ctrl+h` in insert | same |
+| Definition / references | `g d` / `g r r` | same |
+| Rename / code action | `Space c r` / `Space c a` | same |
+| Format | `Space c f` | `Space c f` |
+| Diagnostics | `]d` `[d`, list `Space x x` | `]d` `[d` |
 | Fold toggle | `za` | `z a` |
 | Fold close / open | `zc` / `zo` | `z c` / `z o` |
 | Fold all / open all | `zM` / `zR` | `z Shift+m` / `z Shift+r` |
 | Half-page down/up | `Ctrl+d` / `Ctrl+u` | |
+| Jump back / forward | `Ctrl+o` / `Ctrl+i` | same |
 | Clear search highlight | `Ctrl+c` | |
-| Pane left/down/up/right | `Ctrl+w` then `h` `j` `k` `l` | `Ctrl+h` `j` `k` `l` |
-| Split vertical / horizontal | `Space s v` / `Space s h` | |
-| Equalize / close split | `Space s e` / `Space s x` | |
-| Terminal | | `Ctrl+w` then `f` |
-| Move lines | `J` / `K` in visual | `Shift+j` / `Shift+k` in visual |
-| All tabs | | `Ctrl+e` then `h` |
-| Harpoon | `Space a` to mark, `Ctrl+y` `Ctrl+i` `Ctrl+n` `Ctrl+s` jump to 1–4 | |
-| lazygit / undo history | `Space l g` / `Space u` | |
+| Pane left/down/up/right | `Ctrl+h` `j` `k` `l` | same |
+| Split right / below | `Space \|` / `Space -` | same |
+| Close split / maximize | `Space w d` / `Space w m` | same |
+| Terminal | `Space f t` | `Space f t` |
+| Move lines | `Alt+j` / `Alt+k` | same |
+| Tabs 1–9 | | `Space 1`–`9` activates tabs |
+| Jump | `s` then two characters, `S` by syntax node | |
+| lazygit | `Space g g` toggles, `q` quits | |
 
 In the Zed project panel: `a` new file, `A` new directory, `r` rename, `d` delete, `q` close. Folds stay inert until `document_folding_ranges` in `settings.json` is `always` instead of `off`.
 
@@ -165,7 +163,7 @@ In Zed normal mode, which-key appears in the corner only when the key is the sta
 
 | Key | What follows |
 |-----|----------------|
-| `Space` | Find file, file tree, format, rename |
+| `Space` | Find file, file tree, code, git, windows |
 | `g` | Go to, references, diagnostics |
 | `z` | Folds, scroll the cursor to top/center/bottom |
 | `Ctrl+w` | Splits and focus |

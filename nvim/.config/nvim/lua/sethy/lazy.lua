@@ -17,6 +17,10 @@ require("lazy").setup(
         { import = "sethy.plugins.lsp" },
     },
     {
+        -- No plugin needs LuaRocks.
+        rocks = {
+            enabled = false,
+        },
         checker = {
             enabled = true,
             notify = false,

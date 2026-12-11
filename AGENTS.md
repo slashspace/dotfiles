@@ -8,6 +8,7 @@ macOS dotfiles. Each top-level directory is a GNU Stow package whose contents mi
 |---------|----------|
 | `zsh` | `~/.zshrc`, `~/.zprofile`, `~/.config/zsh/fzf-git.sh` |
 | `git` | `~/.gitconfig` |
+| `lazygit` | `~/.config/lazygit` |
 | `sheldon` | `~/.config/sheldon` |
 | `nvim` | `~/.config/nvim` |
 | `starship` | `~/.config/starship` |
@@ -33,7 +34,7 @@ Root files (`install.sh`, `Brewfile`, README) are not packages. `.stow-local-ign
 ```bash
 brew bundle --file=~/dotfiles/Brewfile
 cd ~/dotfiles
-stow -R -t ~ zsh git sheldon nvim starship herdr opencode \
+stow -R -t ~ zsh git sheldon nvim starship herdr opencode lazygit \
   ghostty aerospace karabiner sketchybar borders zed \
   fastfetch atuin cliamp yazi mactop rime
 ```

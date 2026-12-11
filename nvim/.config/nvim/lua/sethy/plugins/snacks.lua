@@ -6,6 +6,30 @@ return {
         lazy = false,
         -- NOTE: Options
         opts = {
+            lazygit = {
+                -- Same Linkarzu colors as lazygit/.config/lazygit/config.yml.
+                -- Snacks appends its own theme after that file, so this copy is what Neovim shows.
+                config = {
+                    os = { editPreset = "nvim-remote" },
+                    gui = {
+                        nerdFontsVersion = "3",
+                        theme = {
+                            activeBorderColor = { "#37f499", "bold" },
+                            inactiveBorderColor = { "#525252" },
+                            searchingActiveBorderColor = { "#f1fc79", "bold" },
+                            optionsTextColor = { "#04d1f9" },
+                            selectedLineBgColor = { "#3d3d3d" },
+                            inactiveViewSelectedLineBgColor = { "#1f1f1f" },
+                            cherryPickedCommitFgColor = { "#37f499" },
+                            cherryPickedCommitBgColor = { "#1f1f1f" },
+                            markedBaseCommitFgColor = { "#04d1f9" },
+                            markedBaseCommitBgColor = { "#1f1f1f" },
+                            unstagedChangesColor = { "#f16c75" },
+                            defaultFgColor = { "#ffffff" },
+                        },
+                    },
+                },
+            },
             notify = { enabled = false },
             notifier = { enabled = false },
             styles = {
@@ -20,10 +44,14 @@ return {
             input = {
                 enabled = true,
             },
-            -- Project tree. Oil stays the directory editor, so this does not replace netrw.
+            -- Project tree. Opening a directory uses this instead of netrw.
             explorer = {
                 enabled = true,
-                replace_netrw = false,
+                replace_netrw = true,
+            },
+            indent = {
+                enabled = true,
+                animate = { enabled = false },
             },
             quickfile = {
                 enabled = true,
@@ -153,26 +181,33 @@ return {
         },
         -- NOTE: Keymaps
         keys = {
-            { "<leader>lg", function() require("snacks").lazygit() end, desc = "Lazygit" },
-            { "<leader>gl", function() require("snacks").lazygit.log() end, desc = "Lazygit Logs" },
-            { "<leader>rN", function() require("snacks").rename.rename_file() end, desc = "Fast Rename Current File" },
-            { "<leader>dB", function() require("snacks").bufdelete() end, desc = "Delete or Close Buffer  (Confirm)" },
+            { "<leader><space>", function() require("snacks").picker.files() end, desc = "Find files" },
+            { "<leader>/", function() require("snacks").picker.grep() end, desc = "Grep" },
+            { "<leader>,", function() require("snacks").picker.buffers() end, desc = "Buffers" },
 
-            -- Snacks Picker. This is the only finder.
-            { "<leader>pf", function() require("snacks").picker.files() end, desc = "Find files" },
-            { "<leader>ps", function() require("snacks").picker.grep() end, desc = "Live grep" },
-            { "<leader>pgf", function() require("snacks").picker.git_files() end, desc = "Find files in git root" },
-            { "<leader>pcf", function() require("snacks").picker.files({ cwd = vim.fn.expand("~/dotfiles/nvim/.config/nvim") }) end, desc = "Find files in nvim config" },
-            { "<leader>pr", function() require("snacks").picker.recent() end, desc = "Recent files" },
-            { "<leader>pws", function() require("snacks").picker.grep_word() end, desc = "Search Visual selection or Word", mode = { "n", "x" } },
-            { "<leader>pk", function() require("snacks").picker.keymaps({ layout = "ivy" }) end, desc = "Search Keymaps (Snacks Picker)" },
+            { "<leader>ff", function() require("snacks").picker.files() end, desc = "Find files" },
+            { "<leader>fg", function() require("snacks").picker.git_files() end, desc = "Git files" },
+            { "<leader>fr", function() require("snacks").picker.recent() end, desc = "Recent files" },
+            { "<leader>fp", function() require("snacks").picker.projects() end, desc = "Projects" },
+            { "<leader>fc", function() require("snacks").picker.files({ cwd = vim.fn.expand("~/dotfiles/nvim/.config/nvim") }) end, desc = "Find nvim config" },
 
-            -- Git Stuff
-            { "<leader>gbr", function() require("snacks").picker.git_branches({ layout = "select" }) end, desc = "Pick and Switch Git Branches" },
+            { "<leader>sg", function() require("snacks").picker.grep() end, desc = "Grep" },
+            { "<leader>sw", function() require("snacks").picker.grep_word() end, desc = "Grep word", mode = { "n", "x" } },
+            { "<leader>ss", function() require("snacks").picker.lsp_symbols() end, desc = "Document symbols" },
+            { "<leader>sk", function() require("snacks").picker.keymaps({ layout = "ivy" }) end, desc = "Search keymaps" },
+            { "<leader>sh", function() require("snacks").picker.help() end, desc = "Help pages" },
+            { "<leader>sR", function() require("snacks").picker.resume() end, desc = "Resume last picker" },
 
-            -- Other Utils
-            { "<leader>vh", function() require("snacks").picker.help() end, desc = "Help Pages" },
-            { "<leader>ep", function() require("snacks").explorer() end, desc = "Project explorer" },
+            { "<leader>e", function() require("snacks").explorer() end, desc = "Project explorer" },
+            { "<leader>bd", function() require("snacks").bufdelete() end, desc = "Delete buffer" },
+            { "<leader>cR", function() require("snacks").rename.rename_file() end, desc = "Rename file" },
+
+            { "<leader>gg", function() require("snacks").lazygit() end, desc = "Lazygit (repo)" },
+            { "<leader>gG", function() require("snacks").lazygit({ cwd = vim.fn.getcwd() }) end, desc = "Lazygit (cwd)" },
+            { "<leader>gl", function() require("snacks").lazygit.log() end, desc = "Lazygit log" },
+            { "<leader>gf", function() require("snacks").lazygit.log_file() end, desc = "Lazygit file history" },
+            { "<leader>gd", function() require("snacks").picker.git_diff() end, desc = "Git diff" },
+            { "<leader>gs", function() require("snacks").picker.git_branches({ layout = "select" }) end, desc = "Git branches" },
         }
     },
     -- NOTE: todo comments w/ snacks
@@ -181,8 +216,8 @@ return {
         event = { "BufReadPre", "BufNewFile" },
         optional = true,
         keys = {
-            { "<leader>pt", function() require("snacks").picker.todo_comments() end, desc = "All" },
-            { "<leader>pT", function() require("snacks").picker.todo_comments({ keywords = { "TODO","FORGETNOT","FIXME" } }) end, desc = "mains" },
+            { "<leader>st", function() require("snacks").picker.todo_comments() end, desc = "Todo" },
+            { "<leader>sT", function() require("snacks").picker.todo_comments({ keywords = { "TODO","FORGETNOT","FIXME" } }) end, desc = "Todo / FIXME" },
         },
     }
 }

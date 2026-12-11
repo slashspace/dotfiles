@@ -7,6 +7,7 @@ tap "nikitabobko/tap"
 
 # Core: required for stow and shell
 brew "git"
+brew "lazygit"
 brew "stow"
 brew "fzf"
 brew "fd"

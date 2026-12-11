@@ -1,24 +1,27 @@
 return {
+    {
+        "echasnovski/mini.pairs",
+        event = "InsertEnter",
+        opts = {},
+    },
     -- Surround
     {
         "echasnovski/mini.surround",
         event = { "BufReadPre", "BufNewFile" },
         opts = {
             custom_surroundings = nil,
-            -- INFO:
-            -- saiw surround with no whitespace
-            -- saw surround with whitespace
+            -- gsa iw) surrounds a word. gsd removes. gsr replaces.
             mappings = {
-                add = 'sa',            -- Add surrounding in Normal and Visual modes
-                delete = 'ds',         -- Delete surrounding
-                find = 'sf',           -- Find surrounding (to the right)
-                find_left = 'sF',      -- Find surrounding (to the left)
-                highlight = 'sh',      -- Highlight surrounding
-                replace = 'ca',        -- Replace surrounding
-                update_n_lines = 'sn', -- Update `n_lines`
+                add = "gsa",
+                delete = "gsd",
+                find = "gsf",
+                find_left = "gsF",
+                highlight = "gsh",
+                replace = "gsr",
+                update_n_lines = "gsn",
 
-                suffix_last = 'l',     -- Suffix to search with "prev" method
-                suffix_next = 'n',     -- Suffix to search with "next" method
+                suffix_last = "l",
+                suffix_next = "n",
             },
         },
     },
@@ -49,10 +52,8 @@ return {
         config = function()
             local miniSplitJoin = require("mini.splitjoin")
             miniSplitJoin.setup({
-                mappings = { toggle = "" }, -- Disable default mapping
+                mappings = { toggle = "gS" },
             })
-            vim.keymap.set({ "n", "x" }, "sj", function() miniSplitJoin.join() end, { desc = "Join arguments" })
-            vim.keymap.set({ "n", "x" }, "sk", function() miniSplitJoin.split() end, { desc = "Split arguments" })
         end,
     },
     -- Mini Notify

@@ -3,7 +3,6 @@ return {
     event = { "BufReadPre", "BufNewFile" },
     dependencies = {
         "saghen/blink.cmp",
-        { "antosha417/nvim-lsp-file-operations", config = true },
     },
     config = function()
         -- NOTE: LSP Custom Keybinds
@@ -15,7 +14,7 @@ return {
 
                 -- Keymaps
                 opts.desc = "Show LSP references"
-                vim.keymap.set("n", "gR", function() require("snacks").picker.lsp_references() end, opts)
+                vim.keymap.set("n", "grr", function() require("snacks").picker.lsp_references() end, opts)
 
                 opts.desc = "Go to declaration"
                 vim.keymap.set("n", "gD", vim.lsp.buf.declaration, opts)
@@ -24,29 +23,36 @@ return {
                 vim.keymap.set("n", "gd", function() require("snacks").picker.lsp_definitions() end, opts)
 
                 opts.desc = "Show LSP implementations"
-                vim.keymap.set("n", "gi", function() require("snacks").picker.lsp_implementations() end, opts)
+                vim.keymap.set("n", "gri", function() require("snacks").picker.lsp_implementations() end, opts)
 
                 opts.desc = "Show LSP type definitions"
-                vim.keymap.set("n", "gt", function() require("snacks").picker.lsp_type_definitions() end, opts)
+                vim.keymap.set("n", "grt", function() require("snacks").picker.lsp_type_definitions() end, opts)
 
-                opts.desc = "See available code actions"
-                vim.keymap.set({ "n", "v" }, "<leader>vca", function() vim.lsp.buf.code_action() end, opts)
+                opts.desc = "Code action"
+                vim.keymap.set({ "n", "v" }, "gra", function() vim.lsp.buf.code_action() end, opts)
+                vim.keymap.set({ "n", "v" }, "<leader>ca", function() vim.lsp.buf.code_action() end, opts)
 
-                opts.desc = "Smart rename"
-                vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename, opts)
+                opts.desc = "Rename"
+                vim.keymap.set("n", "grn", vim.lsp.buf.rename, opts)
+                vim.keymap.set("n", "<leader>cr", vim.lsp.buf.rename, opts)
 
-                opts.desc = "Show buffer diagnostics"
-                -- vim.keymap.set("n", "<leader>D", "<cmd>Telescope diagnostics bufnr=0<CR>", opts)
-                vim.keymap.set("n", "<leader>D", function() require("snacks").picker.diagnostics_buffer() end, opts)
+                opts.desc = "Line diagnostics"
+                vim.keymap.set("n", "<leader>cd", function() vim.diagnostic.open_float() end, opts)
 
-                opts.desc = "Show line diagnostics"
-                vim.keymap.set("n", "df", function() vim.diagnostic.open_float() end, opts)
+                opts.desc = "Hover"
+                vim.keymap.set("n", "K", function()
+                    vim.lsp.buf.hover({ border = "rounded" })
+                end, opts)
 
-                opts.desc = "Show documentation for what is under cursor"
-                vim.keymap.set("n", "K", vim.lsp.buf.hover, opts)
-
-                opts.desc = "Show signature help"
+                opts.desc = "Signature help"
                 vim.keymap.set("i", "<C-h>", function() vim.lsp.buf.signature_help() end, opts)
+                vim.keymap.set("i", "<C-s>", function() vim.lsp.buf.signature_help() end, opts)
+
+                opts.desc = "Toggle inlay hints"
+                vim.keymap.set("n", "<leader>uh", function()
+                    local enabled = vim.lsp.inlay_hint.is_enabled({ bufnr = ev.buf })
+                    vim.lsp.inlay_hint.enable(not enabled, { bufnr = ev.buf })
+                end, opts)
 
                 vim.lsp.inlay_hint.enable(true, { bufnr = ev.buf })
             end,
@@ -73,12 +79,6 @@ return {
                 source = true,
             },
         })
-
-        -- toggle for virtual text
-        vim.keymap.set("n", "<leader>lx", function()
-            local current = vim.diagnostic.config().virtual_text
-            vim.diagnostic.config({ virtual_text = not current })
-        end, { desc = "Toggle LSP virtual text" })
 
         -- NOTE: Setup servers
         local capabilities = vim.lsp.protocol.make_client_capabilities()
@@ -172,14 +172,7 @@ return {
             },
         })
 
-        -- rust_analyzer. Clippy matches Zed. Inlay hints are enabled on attach.
-        vim.lsp.config("rust_analyzer", {
-            settings = {
-                ["rust-analyzer"] = {
-                    check = { command = "clippy" },
-                },
-            },
-        })
+        -- Rust is started by rustaceanvim, with clippy. Inlay hints still turn on here.
 
         -- gopls
         vim.lsp.config("gopls", {
@@ -261,7 +254,6 @@ return {
             "emmet_language_server",
             "ts_ls",
             "gopls",
-            "rust_analyzer",
             "astro",
             "tailwindcss",
             "marksman",

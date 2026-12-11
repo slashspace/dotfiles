@@ -5,61 +5,10 @@
 export ZSH_COMPDUMP="$HOME/.cache/zsh/zcompdump-$ZSH_VERSION"
 export EDITOR=nvim
 export VISUAL=nvim
-# Starship and fzf follow the macOS appearance.
-# A prompt redraw reads the current appearance. While idle, one shared watcher
-# sleeps on the system notification and wakes each shell with SIGUSR1.
-__dotfiles_appearance_now() {
-  if defaults read -g AppleInterfaceStyle >/dev/null 2>&1; then
-    echo dark
-  else
-    echo light
-  fi
-}
-__dotfiles_apply_appearance() {
-  local mode fzf_colors
-  mode=$(__dotfiles_appearance_now)
-  __dotfiles_appearance=$mode
-  if [[ $mode == dark ]]; then
-    export STARSHIP_CONFIG="$HOME/.config/starship/starship.toml"
-    fzf_colors="bg:#0a0a0a,bg+:#1f1f1f,fg:#ffffff,fg+:#ffffff,hl:#37f499,hl+:#04d1f9,info:#b7bfce,prompt:#37f499,pointer:#f94dff,marker:#37f499,spinner:#f94dff,header:#987afb,border:#3d3d3d,gutter:#0a0a0a,query:#ffffff,separator:#525252"
-  else
-    export STARSHIP_CONFIG="$HOME/.config/starship/starship-light.toml"
-    fzf_colors="bg:#eef1f5,bg+:#e0e6ee,fg:#1c2128,fg+:#1c2128,hl:#0c7a40,hl+:#0c6e88,info:#5c6672,prompt:#0c7a40,pointer:#a832a0,marker:#0c7a40,spinner:#a832a0,header:#5b3fd4,border:#c9d1db,gutter:#eef1f5,query:#1c2128,separator:#8b939f"
-  fi
-  if command -v fzf &>/dev/null; then
-    export FZF_DEFAULT_OPTS=" \
-      --height=90% --reverse --border=rounded --padding=1 \
-      --bind=ctrl-j:down,ctrl-k:up \
-      --color=$fzf_colors"
-  fi
-}
-__dotfiles_appearance_unregister() {
-  rm -f "${XDG_STATE_HOME:-$HOME/.local/state}/appearance-clients/$$"
-}
-TRAPUSR1() {
-  __dotfiles_apply_appearance
-  zle && zle reset-prompt
-}
-__dotfiles_ensure_appearance_watch() {
-  local watch="$HOME/.config/sketchybar/plugins/appearance-watch.py"
-  local pidfile="${XDG_STATE_HOME:-$HOME/.local/state}/appearance-watch.pid"
-  [[ -f $watch ]] || return
-  if [[ -f $pidfile ]] && kill -0 "$(cat "$pidfile")" 2>/dev/null; then
-    return
-  fi
-  python3 -c 'import os, sys
-if os.fork() > 0:
-    os._exit(0)
-os.setsid()
-os.execvp(sys.argv[1], [sys.argv[1], sys.argv[2]])' python3 "$watch" >/dev/null 2>&1 || true
-}
-mkdir -p "${XDG_STATE_HOME:-$HOME/.local/state}/appearance-clients"
-print -r -- $$ > "${XDG_STATE_HOME:-$HOME/.local/state}/appearance-clients/$$"
-autoload -Uz add-zsh-hook
-add-zsh-hook precmd __dotfiles_apply_appearance
-add-zsh-hook zshexit __dotfiles_appearance_unregister
-__dotfiles_apply_appearance
-__dotfiles_ensure_appearance_watch
+export STARSHIP_CONFIG="$HOME/.config/starship/starship.toml"
+# jq colors for `curl -s URL | jq`. curl itself does not color response bodies.
+# null, false, true, numbers, strings, arrays, objects, keys.
+export JQ_COLORS="38;2;183;191;206:38;2;241;108;117:38;2;55;244;153:38;2;241;108;117:38;2;241;252;121:38;2;4;209;249:38;2;255;255;255:38;2;152;122;251"
 
 # --- Atuin (shell history). Bind Ctrl-R after vi-mode loads. ---
 export ATUIN_NOBIND="true"
@@ -182,7 +131,12 @@ if command -v fzf &>/dev/null; then
   export FZF_DEFAULT_COMMAND='fd --hidden --strip-cwd-prefix --exclude .git'
   export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
   export FZF_ALT_C_COMMAND='fd --type=d --hidden --strip-cwd-prefix --exclude .git'
-  __dotfiles_apply_appearance
+  export FZF_DEFAULT_OPTS=" \
+    --height=90% --reverse --border=rounded --padding=1 \
+    --bind=ctrl-j:down,ctrl-k:up \
+    --color=bg:#0a0a0a,bg+:#1f1f1f,fg:#ffffff,fg+:#ffffff,hl:#37f499,hl+:#04d1f9 \
+    --color=info:#b7bfce,prompt:#37f499,pointer:#f94dff,marker:#37f499,spinner:#f94dff \
+    --color=header:#987afb,border:#3d3d3d,gutter:#0a0a0a,query:#ffffff,separator:#525252"
 
   fzf_git_setup
 

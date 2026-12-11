@@ -1,4 +1,99 @@
-# Follows the terminal appearance. Flavors live in flavors/.
-[flavor]
-dark = "linkarzu"
-light = "linkarzu-light"
+# linkarzu. Transparent overall background, so the panel sits on Ghostty.
+
+[mgr]
+cwd = { fg = "#04d1f9", bold = true }
+find_keyword = { fg = "#f94dff", bold = true }
+find_position = { fg = "#987afb", bold = true }
+marker_copied = { fg = "#37f499", bg = "#37f499" }
+marker_cut = { fg = "#f16c75", bg = "#f16c75" }
+marker_marked = { fg = "#04d1f9", bg = "#04d1f9" }
+marker_selected = { fg = "#9ad900", bg = "#9ad900" }
+count_copied = { fg = "#0a0a0a", bg = "#37f499" }
+count_cut = { fg = "#0a0a0a", bg = "#f16c75" }
+count_selected = { fg = "#0a0a0a", bg = "#9ad900" }
+border_style = { fg = "#3d3d3d" }
+
+[tabs]
+active = { fg = "#0a0a0a", bg = "#37f499", bold = true }
+inactive = { fg = "#b7bfce", bg = "#1f1f1f" }
+
+[mode]
+normal_main = { fg = "#0a0a0a", bg = "#37f499", bold = true }
+normal_alt = { fg = "#37f499", bg = "#1f1f1f" }
+select_main = { fg = "#0a0a0a", bg = "#f94dff", bold = true }
+select_alt = { fg = "#f94dff", bg = "#1f1f1f" }
+unset_main = { fg = "#0a0a0a", bg = "#f16c75", bold = true }
+unset_alt = { fg = "#f16c75", bg = "#1f1f1f" }
+
+[indicator]
+parent = { fg = "#ffffff", bg = "#3d3d3d" }
+current = { fg = "#0a0a0a", bg = "#e9b3fd" }
+preview = { underline = true }
+
+[status]
+perm_sep = { fg = "#525252" }
+perm_type = { fg = "#37f499" }
+perm_read = { fg = "#9ad900" }
+perm_write = { fg = "#f16c75" }
+perm_exec = { fg = "#04d1f9" }
+progress_normal = { fg = "#37f499", bg = "#0a0a0a" }
+progress_error = { fg = "#0a0a0a", bg = "#f16c75" }
+
+[which]
+border = { fg = "#37f499" }
+cand = { fg = "#04d1f9" }
+rest = { fg = "#525252" }
+desc = { fg = "#fca6ff" }
+separator_style = { fg = "#525252" }
+
+[confirm]
+border = { fg = "#37f499" }
+title = { fg = "#37f499" }
+btn_yes = { fg = "#0a0a0a", bg = "#37f499" }
+
+[spot]
+border = { fg = "#37f499" }
+title = { fg = "#37f499" }
+tbl_col = { fg = "#04d1f9" }
+tbl_cell = { fg = "#0a0a0a", bg = "#9ad900" }
+
+[notify]
+title_info = { fg = "#37f499" }
+title_warn = { fg = "#f1fc79" }
+title_error = { fg = "#f16c75" }
+
+[pick]
+border = { fg = "#37f499" }
+active = { fg = "#f94dff", bold = true }
+
+[input]
+border = { fg = "#37f499" }
+hint = { fg = "#525252", italic = true }
+selected = { fg = "#0a0a0a", bg = "#e9b3fd" }
+
+[cmp]
+border = { fg = "#37f499" }
+active = { fg = "#0a0a0a", bg = "#e9b3fd" }
+
+[tasks]
+border = { fg = "#37f499" }
+hovered = { fg = "#f94dff", bold = true }
+
+[help]
+border = { fg = "#37f499" }
+chord = { fg = "#04d1f9" }
+hovered = { fg = "#0a0a0a", bg = "#e9b3fd", bold = true }
+
+[filetype]
+rules = [
+  { mime = "**/image/*", fg = "#9ad900" },
+  { mime = "**/{audio,video}/*", fg = "#fca6ff" },
+  { mime = "**/application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}", fg = "#e58f2a" },
+  { mime = "**/application/{pdf,doc,rtf}", fg = "#987afb" },
+  { mime = "vfs/{absent,stale}", fg = "#525252" },
+  { url = "*", is = "orphan", bg = "#f16c75" },
+  { url = "*", is = "exec", fg = "#37f499" },
+  { url = "*", is = "dummy", bg = "#f16c75" },
+  { url = "*/", is = "dummy", bg = "#f16c75" },
+  { url = "*/", fg = "#04d1f9" },
+]

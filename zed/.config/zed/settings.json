@@ -13,6 +13,7 @@
     "font_family": "Comic Mono",
   },
   "agent_buffer_font_family": "Comic Mono",
+  "icon_theme": "Light Charmed Icons",
   "format_on_save": "on",
   "hard_tabs": false,
   "auto_indent": "preserve_indent",
@@ -106,11 +107,7 @@
     "status_style": "label_color",
     "default_width": 400.0,
   },
-  "theme": {
-    "mode": "system",
-    "light": "Linkarzu Light",
-    "dark": "Linkarzu",
-  },
+  "theme": "Linkarzu",
   // 有键盘焦点的编辑区或终端画一圈边，其余窗格变淡。颜色是主题的 border.selected。
   "active_pane_modifiers": {
     "border_size": 2.0,

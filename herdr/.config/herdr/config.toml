@@ -6,19 +6,23 @@ onboarding = false
 # Missing also shows onboarding; set false after you've chosen. onboarding = false
 
 [theme]
-# Panels stay transparent. The terminal theme uses Ghostty's palette,
-# and auto_switch re-reads light or dark when the window is focused.
+# Panels stay transparent and follow Ghostty. Text colors are linkarzu.
+# Herdr colors are opaque hex or fully transparent.
 name = "terminal"
-auto_switch = true
-dark_name = "terminal"
-light_name = "terminal"
+auto_switch = false
 
 [theme.custom]
 panel_bg = "transparent"
 sidebar_bg = "transparent"
 surface0 = "transparent"
 surface1 = "transparent"
+# `text` is the active workspace and agent name.
+# `surface_dim` is the active-tab label and the sidebar rule.
+# `subtext0` is the inactive label.
 accent = "transparent"
+surface_dim = "#37f499"
+text = "#ffffff"
+subtext0 = "#b7bfce"
 selection_bg = "transparent"
 active_row_bg = "transparent"
 

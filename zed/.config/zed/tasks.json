@@ -1,0 +1,9 @@
+[
+  {
+    "label": "opencode",
+    "command": "opencode",
+    "use_new_terminal": true,
+    "reveal": "always",
+    "reveal_target": "center"
+  }
+]

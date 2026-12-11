@@ -16,121 +16,121 @@
     {
       "type": "custom",
       "format": "┌─────────────Hardware─────────────┐",
-      "outputColor": "cyan"
+      "outputColor": "#04d1f9"
     },
     {
       "type": "host",
       "key": "  PC ",
-      "keyColor": "red"
+      "keyColor": "#f16c75"
     },
     {
       "type": "cpu",
       "key": "│ ├ CPU ",
-      "keyColor": "red"
+      "keyColor": "#f16c75"
     },
     {
       "type": "gpu",
       "key": "│ ├ GPU ",
-      "keyColor": "red"
+      "keyColor": "#f16c75"
     },
     {
       "type": "disk",
       "key": "│ ├ Disk ",
       "folders": "/",
       "format": "{size-used} / {size-total} ({size-percentage})",
-      "keyColor": "red"
+      "keyColor": "#f16c75"
     },
     {
       "type": "swap",
       "key": "│ ├ Swap ",
-      "keyColor": "red"
+      "keyColor": "#f16c75"
     },
     {
       "type": "display",
       "key": "│ ├ Display ",
-      "keyColor": "red",
+      "keyColor": "#f16c75",
       "format": "{name}"
     },
     {
       "type": "memory",
       "key": "└ └ Memory ",
-      "keyColor": "red"
+      "keyColor": "#f16c75"
     },
     {
       "type": "custom",
       "format": "└──────────────────────────────────┘",
-      "outputColor": "cyan"
+      "outputColor": "#04d1f9"
     },
     {
       "type": "custom",
       "format": "┌─────────────Software─────────────┐",
-      "outputColor": "cyan"
+      "outputColor": "#04d1f9"
     },
     {
       "type": "os",
       "key": "  OS ",
-      "keyColor": "green"
+      "keyColor": "#37f499"
     },
     {
       "type": "kernel",
       "key": "│ ├ Kernel ",
-      "keyColor": "green"
+      "keyColor": "#37f499"
     },
     {
       "type": "packages",
       "key": "│ ├ Packages ",
-      "keyColor": "green"
+      "keyColor": "#37f499"
     },
     {
       "type": "localip",
       "key": "│ ├ IP ",
-      "keyColor": "green"
+      "keyColor": "#37f499"
     },
     {
       "type": "shell",
       "key": "└ └ Shell ",
-      "keyColor": "green"
+      "keyColor": "#37f499"
     },
     {
       "type": "de",
       "key": "  DE ",
-      "keyColor": "cyan"
+      "keyColor": "#04d1f9"
     },
     {
       "type": "command",
       "key": "│ ├ WM ",
-      "keyColor": "cyan",
+      "keyColor": "#04d1f9",
       "text": "pgrep -x AeroSpace >/dev/null && echo AeroSpace || echo Quartz Compositor"
     },
     {
       "type": "terminal",
       "key": "│ ├ Term ",
-      "keyColor": "cyan"
+      "keyColor": "#04d1f9"
     },
     {
       "type": "terminalfont",
       "key": "└ └ Font ",
-      "keyColor": "cyan"
+      "keyColor": "#04d1f9"
     },
     {
       "type": "custom",
       "format": "└──────────────────────────────────┘",
-      "outputColor": "cyan"
+      "outputColor": "#04d1f9"
     },
     {
       "type": "custom",
       "format": "┌──────────────Uptime──────────────┐",
-      "outputColor": "cyan"
+      "outputColor": "#04d1f9"
     },
     {
       "type": "uptime",
       "key": "  Uptime",
-      "keyColor": "magenta"
+      "keyColor": "#fca6ff"
     },
     {
       "type": "custom",
       "format": "└──────────────────────────────────┘",
-      "outputColor": "cyan"
+      "outputColor": "#04d1f9"
     }
   ]
 }
