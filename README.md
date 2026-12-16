@@ -17,10 +17,9 @@ dotfiles/
 ├── sheldon/        ~/.config/sheldon
 ├── nvim/           ~/.config/nvim
 ├── starship/       ~/.config/starship
-├── herdr/          ~/.config/herdr
 ├── opencode/       ~/.config/opencode
 ├── rime/             ~/Library/Rime (Squirrel theme)
-├── ghostty/        ~/.config/ghostty
+├── rex/            ~/.config/rex
 ├── aerospace/      ~/.config/aerospace
 ├── karabiner/      ~/.config/karabiner
 ├── sketchybar/     ~/.config/sketchybar
@@ -48,16 +47,16 @@ To link packages without the rest of the installer:
 
 ```bash
 cd ~/dotfiles
-stow -R -t ~ zsh git sheldon nvim starship herdr opencode lazygit \
-  ghostty aerospace karabiner sketchybar borders zed \
+stow -R -t ~ zsh git sheldon nvim starship opencode lazygit \
+  rex aerospace karabiner sketchybar borders zed \
   fastfetch atuin cliamp yazi mactop rime
 ```
 
 ## Theme
 
-Ghostty themes live in `ghostty/.config/ghostty/themes/` and match Zed's four Polycarbonate themes: `polycarbonate-gruvbox-dark` (active), `polycarbonate-sha1`, `polycarbonate-ayu-dark`, and `polycarbonate-one-dark`. Switch by editing `config-file` in `ghostty/.config/ghostty/config`.
+The palette everywhere is linkarzu's. Rex's theme was imported from the linkarzu Ghostty theme and lives in the Rex app's Settings.
 
-Neovim's active colorscheme is solarized-osaka. Starship uses the `solarized_osaka` palette. SketchyBar uses the bar colors shipped with that config. Window borders stay on Rose Pine. Herdr uses Catppuccin.
+Neovim's active colorscheme is eldritch, with linkarzu's palette and a transparent background. Starship, SketchyBar, and the window borders use the same linkarzu colors.
 
 ## Daily keys
 
@@ -65,7 +64,7 @@ Neovim and Zed share `Space` as leader. `Space f f` means Space, then `f`, then 
 
 ### Windows (AeroSpace)
 
-Apps land on a workspace by themselves: Zed on `0`, browsers on `1`, notes on `2`, chat on `3`, Ghostty on `9`.
+Apps land on a workspace by themselves: Zed on `0`, browsers on `1`, notes on `2`, chat on `3`, Rex on `9`.
 
 | Action | Keys |
 |--------|------|
@@ -99,9 +98,9 @@ Workflows loop their phases automatically: the bar icon follows the phase (🍅 
 
 The terminal works too: `python3 ~/.config/sketchybar/plugins/timer.py timer <seconds>` or `... workflow pomodoro`. Workflow definitions (durations, icons, sounds) live at the top of that file.
 
-### Ghostty
+### Rex
 
-The prefix is `Ctrl+Space`, then the next key. If macOS still uses `Ctrl+Space` for “select the previous input source”, Ghostty never sees it. Reload the current window with `Shift+Cmd+,`.
+Rex is the terminal and its multiplexer. The prefix is `Ctrl+Space`, then the next key. If macOS still uses `Ctrl+Space` for “select the previous input source”, Rex never sees it. Keybinds are in `rex/.config/rex/init.lua`; reload them with `rex config reload`. Theme, font, and the other appearance settings live in Rex's Settings.
 
 | Action | Keys |
 |--------|------|
@@ -111,20 +110,6 @@ The prefix is `Ctrl+Space`, then the next key. If macOS still uses `Ctrl+Space` 
 | Equalize splits | prefix then `e` |
 | Close surface / new window | prefix then `x`, `n` |
 | Quick terminal | prefix then `,` |
-
-### Herdr
-
-The prefix is the default `Ctrl+b`.
-
-| Action | Keys |
-|--------|------|
-| Settings / reload | prefix then `;`, `r` |
-| Go to | prefix then `s` |
-| New workspace / rename it | prefix then `Shift+w`, `$` |
-| Rename tab | prefix then `,` |
-| Vertical split / zoom | prefix then `\|`, `m` |
-| Resize mode | prefix then `Shift+r` |
-| Previous / next workspace | `Ctrl+k`, `Ctrl+j` |
 
 ### Neovim and Zed
 
@@ -149,7 +134,7 @@ Both are normal mode. In Neovim, `Space s k` searches every keymap. The full lis
 | Jump back / forward | `Ctrl+o` / `Ctrl+i` | same |
 | Clear search highlight | `Ctrl+c` | |
 | Pane left/down/up/right | `Ctrl+h` `j` `k` `l` | same |
-| Split right / below | `Space \|` / `Space -` | same |
+| Split right / below | `Space w \|` / `Space w -` | same |
 | Close split / maximize | `Space w d` / `Space w m` | same |
 | Terminal | `Space f t` | `Space f t` |
 | Move lines | `Alt+j` / `Alt+k` | same |
@@ -248,18 +233,21 @@ Managed via Homebrew in `Brewfile`.
 |----------|-------|
 | Core | git, stow, fzf, fd, ripgrep |
 | Shell | starship, sheldon, eza, bat, zoxide, atuin, fastfetch |
-| Editor | neovim, herdr, zed |
-| Desktop | aerospace, ghostty, karabiner-elements, sketchybar, borders |
+| Editor | neovim, zed |
+| Agents | opencode, cliamp |
+| Desktop | aerospace, karabiner-elements, sketchybar, borders |
 | File manager | yazi |
 | Monitor | mactop |
 | Dev tools | shellcheck, shfmt |
+
+Rex is the one exception: it is not on Homebrew. Download it from <https://superlogical.com/rex/download>.
 
 ## Uninstall
 
 ```bash
 cd ~/dotfiles
-stow -D -t ~ zsh git sheldon nvim starship herdr opencode \
-  ghostty aerospace karabiner sketchybar borders zed \
+stow -D -t ~ zsh git sheldon nvim starship opencode \
+  rex aerospace karabiner sketchybar borders zed \
   fastfetch atuin cliamp yazi mactop rime
 ```
 

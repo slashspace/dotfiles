@@ -31,8 +31,8 @@ fi
 
 echo "Stowing packages..."
 stow -R -t "$HOME" \
-  zsh git sheldon nvim starship herdr opencode lazygit \
-  ghostty aerospace karabiner sketchybar borders zed \
+  zsh git sheldon nvim starship opencode lazygit \
+  rex aerospace karabiner sketchybar borders zed \
   fastfetch atuin cliamp yazi mactop rime
 
 echo "Applying macOS defaults..."

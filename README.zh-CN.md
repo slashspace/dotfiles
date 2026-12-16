@@ -17,10 +17,9 @@ dotfiles/
 ├── sheldon/        ~/.config/sheldon
 ├── nvim/           ~/.config/nvim
 ├── starship/       ~/.config/starship
-├── herdr/          ~/.config/herdr
 ├── opencode/       ~/.config/opencode
 ├── rime/             ~/Library/Rime (鼠须管主题)
-├── ghostty/        ~/.config/ghostty
+├── rex/            ~/.config/rex
 ├── aerospace/      ~/.config/aerospace
 ├── karabiner/      ~/.config/karabiner
 ├── sketchybar/     ~/.config/sketchybar
@@ -48,16 +47,16 @@ exec zsh
 
 ```bash
 cd ~/dotfiles
-stow -R -t ~ zsh git sheldon nvim starship herdr opencode lazygit \
-  ghostty aerospace karabiner sketchybar borders zed \
+stow -R -t ~ zsh git sheldon nvim starship opencode lazygit \
+  rex aerospace karabiner sketchybar borders zed \
   fastfetch atuin cliamp yazi mactop rime
 ```
 
 ## 主题
 
-Ghostty 主题在 `ghostty/.config/ghostty/themes/`，对应 Zed 的四套 Polycarbonate：`polycarbonate-gruvbox-dark`（当前）、`polycarbonate-sha1`、`polycarbonate-ayu-dark`、`polycarbonate-one-dark`。切换时改 `ghostty/.config/ghostty/config` 里的 `config-file`。
+全局配色是 linkarzu 的调色板。Rex 的主题从 linkarzu 的 Ghostty 主题导入，保存在 Rex 的设置里。
 
-Neovim 当前配色是 solarized-osaka。Starship 使用 `solarized_osaka` 调色板。SketchyBar 使用那套配置自带的颜色。窗口边框仍是 Rose Pine。Herdr 使用 Catppuccin。
+Neovim 当前配色是 eldritch，使用 linkarzu 的调色板并开启透明背景。Starship、SketchyBar 和窗口边框用的是同一套 linkarzu 颜色。
 
 ## 常用命令
 
@@ -65,7 +64,7 @@ Neovim 和 Zed 的 leader 都是 `Space`。`Space f f` 表示先按空格，再�
 
 ### 窗口（AeroSpace）
 
-工作区是自动去的：Zed 在 `0`，浏览器在 `1`，笔记在 `2`，聊天在 `3`，Ghostty 在 `9`。
+工作区是自动去的：Zed 在 `0`，浏览器在 `1`，笔记在 `2`，聊天在 `3`，Rex 在 `9`。
 
 | 动作 | 按键 |
 |------|------|
@@ -99,9 +98,9 @@ Neovim 和 Zed 的 leader 都是 `Space`。`Space f f` 表示先按空格，再�
 
 终端里也可以直接跑 `python3 ~/.config/sketchybar/plugins/timer.py timer <秒数>` 或 `... workflow pomodoro`。工作流的时长、图标、音效都定义在那个文件的顶部，改起来一目了然。
 
-### Ghostty
+### Rex
 
-前缀是 `Ctrl+Space`，再按下一个键。系统「选择上一个输入法」如果还占着 `Ctrl+Space`，这些都不会进到 Ghostty。当前窗口重载用 `Shift+Cmd+,`。
+Rex 是终端，自带多路复用。前缀是 `Ctrl+Space`，再按下一个键。系统「选择上一个输入法」如果还占着 `Ctrl+Space`，这些都不会进到 Rex。键位在 `rex/.config/rex/init.lua`，用 `rex config reload` 重载；主题、字体等外观在 Rex 的设置里。
 
 | 动作 | 按键 |
 |------|------|
@@ -111,20 +110,6 @@ Neovim 和 Zed 的 leader 都是 `Space`。`Space f f` 表示先按空格，再�
 | 分屏等宽 | 前缀然后 `e` |
 | 关当前界面 / 新窗口 | 前缀然后 `x`、`n` |
 | 快速终端 | 前缀然后 `,` |
-
-### Herdr
-
-前缀是默认的 `Ctrl+b`。
-
-| 动作 | 按键 |
-|------|------|
-| 设置 / 重载 | 前缀然后 `;`、`r` |
-| 跳转 | 前缀然后 `s` |
-| 新工作区 / 改名 | 前缀然后 `Shift+w`、`$` |
-| 标签改名 | 前缀然后 `,` |
-| 竖分屏 / 放大 | 前缀然后 `\|`、`m` |
-| 调尺寸 | 前缀然后 `Shift+r` |
-| 工作区上一个 / 下一个 | `Ctrl+k`、`Ctrl+j` |
 
 ### Neovim 和 Zed
 
@@ -149,7 +134,7 @@ Neovim 和 Zed 的 leader 都是 `Space`。`Space f f` 表示先按空格，再�
 | 光标上一个 / 下一个位置 | `Ctrl+o` / `Ctrl+i` | 同样 |
 | 清除搜索高亮 | `Ctrl+c` | |
 | 窗格 左/下/上/右 | `Ctrl+h` `j` `k` `l` | 同样 |
-| 左右分 / 上下分 | `Space \|` / `Space -` | 同样 |
+| 左右分 / 上下分 | `Space w \|` / `Space w -` | 同样 |
 | 关掉分屏 / 最大化 | `Space w d` / `Space w m` | 同样 |
 | 终端 | `Space f t` | `Space f t` |
 | 行移动 | `Alt+j` / `Alt+k` | 同样 |
@@ -248,18 +233,21 @@ launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/homebrew.mxcl.sketchybar
 | -------- | ----------------------------------------------------------- |
 | 基础     | git, stow, fzf, fd, ripgrep                                 |
 | Shell    | starship, sheldon, eza, bat, zoxide, atuin, fastfetch       |
-| 编辑器   | neovim, herdr, zed                                          |
-| 桌面     | aerospace, ghostty, karabiner-elements, sketchybar, borders |
+| 编辑器   | neovim, zed                                                 |
+| 智能体   | opencode, cliamp                                            |
+| 桌面     | aerospace, karabiner-elements, sketchybar, borders         |
 | 文件管理 | yazi                                                        |
 | 监控     | mactop                                                      |
 | 开发工具 | shellcheck, shfmt                                           |
+
+Rex 是唯一的例外：它不在 Homebrew 上，去 <https://superlogical.com/rex/download> 下载。
 
 ## 卸载
 
 ```bash
 cd ~/dotfiles
-stow -D -t ~ zsh git sheldon nvim starship herdr opencode \
-  ghostty aerospace karabiner sketchybar borders zed \
+stow -D -t ~ zsh git sheldon nvim starship opencode \
+  rex aerospace karabiner sketchybar borders zed \
   fastfetch atuin cliamp yazi mactop rime
 ```
 

@@ -58,6 +58,10 @@ function zvm_after_init() {
 eval "$(sheldon source)"
 
 # --- Completion ---
+# Every completion directory joins fpath before the first compinit, so the cache
+# below is the only dump in use. A bare `compinit` would read ~/.zcompdump instead.
+# Regenerate _rex with `rex completion zsh`.
+fpath=(~/.config/zsh/completions ~/.grok/completions/zsh $fpath)
 # Use a daily compinit cache: skips full security check on hot starts.
 mkdir -p "${ZSH_COMPDUMP%/*}"
 autoload -Uz compinit
@@ -115,7 +119,6 @@ alias gco='git checkout'
 alias gb='git branch'
 alias gp='git push'
 alias gl='git pull'
-alias gh-create='gh repo create --private --source=. --remote=origin && git push -u --all && gh browse'
 
 # --- Tools ---
 if command -v starship &>/dev/null; then
@@ -196,5 +199,5 @@ export PATH="$BUN_INSTALL/bin:$PATH"
 # >>> grok installer >>>
 export PATH="$HOME/.grok/bin:$PATH"
 fpath=(~/.grok/completions/zsh $fpath)
-autoload -Uz compinit && compinit -C
+compinit -C -d "$ZSH_COMPDUMP" # same dump as the Completion section above
 # <<< grok installer <<<

@@ -23,10 +23,13 @@ brew "atuin"
 brew "fastfetch"
 brew "mactop"
 
-# Editor / multiplexer
+# Editor / agents
 brew "neovim"
-brew "tree-sitter-cli"
-brew "herdr"
+brew "opencode"
+brew "tldr"
+brew "tree"
+tap "bjarneo/cliamp"
+brew "bjarneo/cliamp/cliamp"
 
 # File manager
 brew "yazi"
@@ -38,17 +41,17 @@ brew "switchaudio-osx"
 # MCP / Python tooling
 brew "uv" # includes uvx for running Python MCP servers
 
-# Lint / format
-brew "shellcheck"
-brew "shfmt"
-
 # Desktop (macOS)
 brew "sketchybar"
 brew "borders" # JankyBorders: window focus borders (FelixKratz/formulae)
 cask "nikitabobko/tap/aerospace"
 
 # GUI apps
-cask "ghostty"
-cask "font-jetbrains-mono-nerd-font"
+# Rex has no cask: download it from https://superlogical.com/rex/download
+cask "alt-tab"
+cask "localsend"
+cask "squirrel-app"
+cask "font-symbols-only-nerd-font" # icon glyphs for eza, yazi, starship
+# zed and karabiner-elements are installed outside Homebrew on this machine; kept for fresh installs
 cask "karabiner-elements"
 cask "zed"

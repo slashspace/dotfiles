@@ -261,7 +261,7 @@ run = "move-node-to-workspace 3"
 
 # 当打开命令行时，将命令行移动到工作区 9
 [[on-window-detected]]
-if.app-id = 'com.mitchellh.ghostty'
+if.app-id = 'com.superlogical.rex'
 run = ['move-node-to-workspace 9']
 
 
