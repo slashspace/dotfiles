@@ -2,8 +2,7 @@ return {
     "MeanderingProgrammer/render-markdown.nvim",
     enabled = true,
     dependencies = {
-        "nvim-treesitter/nvim-treesitter",
-        "nvim-tree/nvim-web-devicons"
+        "nvim-treesitter/nvim-treesitter"
     },
     ---@module 'render-markdown'
     ft = { "markdown", "norg", "rmd", "org" },

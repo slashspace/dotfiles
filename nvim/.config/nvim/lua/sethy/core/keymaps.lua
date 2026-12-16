@@ -63,6 +63,12 @@ vim.keymap.set("n", "<leader>w|", "<C-w>v", { desc = "Split window right" })
 vim.keymap.set("n", "<leader>w-", "<C-w>s", { desc = "Split window below" })
 vim.keymap.set("n", "<leader>wd", "<C-w>c", { desc = "Close window" })
 
+-- Ctrl-h/j/k/l move between windows, the same keys Zed uses.
+vim.keymap.set("n", "<C-h>", "<C-w>h", { desc = "Window left" })
+vim.keymap.set("n", "<C-j>", "<C-w>j", { desc = "Window down" })
+vim.keymap.set("n", "<C-k>", "<C-w>k", { desc = "Window up" })
+vim.keymap.set("n", "<C-l>", "<C-w>l", { desc = "Window right" })
+
 vim.keymap.set("n", "<leader>ft", function()
     vim.cmd("botright split | terminal")
 end, { desc = "Open terminal" })

@@ -1,6 +1,6 @@
 return {
     {
-        "echasnovski/mini.icons",
+        "nvim-mini/mini.icons",
         lazy = true,
         opts = {},
         init = function()
@@ -10,15 +10,14 @@ return {
             end
         end,
     },
-    { "nvim-tree/nvim-web-devicons", enabled = false },
     {
-        "echasnovski/mini.pairs",
+        "nvim-mini/mini.pairs",
         event = "InsertEnter",
         opts = {},
     },
     -- Surround
     {
-        "echasnovski/mini.surround",
+        "nvim-mini/mini.surround",
         event = { "BufReadPre", "BufNewFile" },
         opts = {
             custom_surroundings = nil,
@@ -39,7 +38,7 @@ return {
     },
     -- Get rid of whitespace
     {
-        "echasnovski/mini.trailspace",
+        "nvim-mini/mini.trailspace",
         event = { "BufReadPost", "BufNewFile" },
         config = function()
             local miniTrailspace = require("mini.trailspace")
@@ -60,7 +59,7 @@ return {
     },
     -- Split & join
     {
-        "echasnovski/mini.splitjoin",
+        "nvim-mini/mini.splitjoin",
         config = function()
             local miniSplitJoin = require("mini.splitjoin")
             miniSplitJoin.setup({
@@ -70,7 +69,7 @@ return {
     },
     -- Mini Notify
     {
-        "echasnovski/mini.notify",
+        "nvim-mini/mini.notify",
         config = function()
             require("mini.notify").setup({
                 content = {
@@ -91,6 +90,8 @@ return {
                     end,
                 },
             })
+            -- setup() alone is not enough: mini.notify only takes effect once it becomes vim.notify.
+            vim.notify = require("mini.notify").make_notify()
         end
     },
 }

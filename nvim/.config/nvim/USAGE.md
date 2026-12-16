@@ -150,7 +150,6 @@
 | mini.icons | 文件图标。顶替 nvim-web-devicons，颜色跟这套主题 |
 | which-key.nvim | `Space` 停住时列出下一键 |
 | flash.nvim | `s` 按两个字符跳转，`S` 按语法节点跳转 |
-| vim-tmux-navigator | `Ctrl-h/j/k/l` 在窗格之间移动 |
 | vim-maximizer | `Space w m` 把当前窗格放到最大 |
 | lualine.nvim | 底部状态栏。分支、改动数、诊断个数、文件类型和光标位置。文件名在顶部 winbar 里 |
 | eldritch.nvim | 配色，已改成这套 Linkarzu 暗色，背景透明 |
