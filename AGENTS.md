@@ -21,7 +21,6 @@ macOS dotfiles. Each top-level directory is a GNU Stow package whose contents mi
 | `borders` | `~/.config/borders` |
 | `zed` | `~/.config/zed` |
 | `fastfetch` | `~/.config/fastfetch` |
-| `atuin` | `~/.config/atuin` |
 | `cliamp` | `~/.config/cliamp` |
 | `yazi` | `~/.config/yazi` |
 | `mactop` | `~/.mactop` |
@@ -35,7 +34,7 @@ brew bundle --file=~/dotfiles/Brewfile
 cd ~/dotfiles
 stow -R -t ~ zsh git sheldon nvim starship opencode lazygit \
   rex aerospace karabiner sketchybar borders zed \
-  fastfetch atuin cliamp yazi mactop rime
+  fastfetch cliamp yazi mactop rime
 ```
 
 `install.sh` does Xcode CLT, Homebrew, `brew bundle`, Sheldon lock, stow, the sketchybar helper build, and macOS defaults.

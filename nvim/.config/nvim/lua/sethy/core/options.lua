@@ -91,7 +91,7 @@ vim.api.nvim_create_autocmd({ "WinEnter", "BufEnter" }, {
 -- Insert is a blinking bar. Normal and visual stay a steady block.
 vim.opt.guicursor = "n-v-c-sm:block,i-ci-ve:ver25-blinkwait700-blinkon400-blinkoff250,r-cr-o:hor20"
 vim.opt.isfname:append("@-@")
-vim.opt.updatetime = 50
+vim.opt.updatetime = 250
 vim.opt.colorcolumn = "0"
 vim.opt.clipboard:append("unnamedplus")
 vim.opt.mouse = "a"

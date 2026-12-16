@@ -12,12 +12,6 @@ typeset -U path PATH
 # null, false, true, numbers, strings, arrays, objects, keys.
 export JQ_COLORS="38;2;183;191;206:38;2;241;108;117:38;2;55;244;153:38;2;241;108;117:38;2;241;252;121:38;2;4;209;249:38;2;255;255;255:38;2;152;122;251"
 
-# --- Atuin (shell history). Bind Ctrl-R after vi-mode loads. ---
-export ATUIN_NOBIND="true"
-if command -v atuin &>/dev/null; then
-  eval "$(atuin init zsh)"
-fi
-
 # Ctrl+G opens the git picker. zsh-vi-mode resets keys, so this runs from zvm_after_init.
 fzf-git-menu-widget() {
   if ! git rev-parse --is-inside-work-tree &>/dev/null; then
@@ -49,10 +43,6 @@ fzf_git_setup() {
 }
 
 function zvm_after_init() {
-  if command -v atuin &>/dev/null; then
-    bindkey -M viins '^r' atuin-search-viins
-    bindkey -M vicmd '^r' atuin-search-viins
-  fi
   fzf_git_setup
 }
 

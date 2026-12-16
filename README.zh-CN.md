@@ -26,7 +26,6 @@ dotfiles/
 ├── borders/        ~/.config/borders
 ├── zed/            ~/.config/zed
 ├── fastfetch/      ~/.config/fastfetch
-├── atuin/          ~/.config/atuin
 ├── cliamp/         ~/.config/cliamp
 ├── yazi/           ~/.config/yazi
 └── mactop/         ~/.mactop
@@ -49,7 +48,7 @@ exec zsh
 cd ~/dotfiles
 stow -R -t ~ zsh git sheldon nvim starship opencode lazygit \
   rex aerospace karabiner sketchybar borders zed \
-  fastfetch atuin cliamp yazi mactop rime
+  fastfetch cliamp yazi mactop rime
 ```
 
 ## 主题
@@ -181,10 +180,6 @@ Zed 普通模式里，一个键后面还登记了「再按一键」的组合，�
 
 在终端打印一份系统信息。运行 `fastfetch`。它不会随 shell 自动启动。
 
-## Atuin
-
-替换 `Ctrl+R` 的历史搜索。新开一个 shell 后按 `Ctrl+R`，输入后回车执行选中的命令。`atuin search` 是同一个界面。`atuin import auto` 把现有 shell 历史导入一次。只有要把历史同步到 Atuin 账号时才需要 `atuin login`。
-
 ## cliamp
 
 终端播放器，不在 `Brewfile` 里：
@@ -232,7 +227,7 @@ launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/homebrew.mxcl.sketchybar
 | 类别     | 工具                                                        |
 | -------- | ----------------------------------------------------------- |
 | 基础     | git, stow, fzf, fd, ripgrep                                 |
-| Shell    | starship, sheldon, eza, bat, zoxide, atuin, fastfetch       |
+| Shell    | starship, sheldon, eza, bat, zoxide, fastfetch              |
 | 编辑器   | neovim, zed                                                 |
 | 智能体   | opencode, cliamp                                            |
 | 桌面     | aerospace, karabiner-elements, sketchybar, borders         |
@@ -248,7 +243,7 @@ Rex 是唯一的例外：它不在 Homebrew 上，去 <https://superlogical.com/
 cd ~/dotfiles
 stow -D -t ~ zsh git sheldon nvim starship opencode \
   rex aerospace karabiner sketchybar borders zed \
-  fastfetch atuin cliamp yazi mactop rime
+  fastfetch cliamp yazi mactop rime
 ```
 
 ## License

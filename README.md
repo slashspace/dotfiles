@@ -26,7 +26,6 @@ dotfiles/
 ├── borders/        ~/.config/borders
 ├── zed/            ~/.config/zed
 ├── fastfetch/      ~/.config/fastfetch
-├── atuin/          ~/.config/atuin
 ├── cliamp/         ~/.config/cliamp
 ├── yazi/           ~/.config/yazi
 └── mactop/         ~/.mactop
@@ -49,7 +48,7 @@ To link packages without the rest of the installer:
 cd ~/dotfiles
 stow -R -t ~ zsh git sheldon nvim starship opencode lazygit \
   rex aerospace karabiner sketchybar borders zed \
-  fastfetch atuin cliamp yazi mactop rime
+  fastfetch cliamp yazi mactop rime
 ```
 
 ## Theme
@@ -181,10 +180,6 @@ These disappear after about a second, because the key is already a complete acti
 
 Prints a system summary in the terminal. Run `fastfetch`. It does not start with the shell.
 
-## Atuin
-
-Replaces `Ctrl+R` history search. Open a new shell, then press `Ctrl+R`, type, and Enter to run the selected command. `atuin search` opens the same search. `atuin import auto` pulls in existing shell history once. `atuin login` is only needed if you want to sync history to an Atuin account.
-
 ## cliamp
 
 Terminal player. It is not part of the Brewfile:
@@ -232,7 +227,7 @@ Managed via Homebrew in `Brewfile`.
 | Category | Tools |
 |----------|-------|
 | Core | git, stow, fzf, fd, ripgrep |
-| Shell | starship, sheldon, eza, bat, zoxide, atuin, fastfetch |
+| Shell | starship, sheldon, eza, bat, zoxide, fastfetch |
 | Editor | neovim, zed |
 | Agents | opencode, cliamp |
 | Desktop | aerospace, karabiner-elements, sketchybar, borders |
@@ -248,7 +243,7 @@ Rex is the one exception: it is not on Homebrew. Download it from <https://super
 cd ~/dotfiles
 stow -D -t ~ zsh git sheldon nvim starship opencode \
   rex aerospace karabiner sketchybar borders zed \
-  fastfetch atuin cliamp yazi mactop rime
+  fastfetch cliamp yazi mactop rime
 ```
 
 ## License

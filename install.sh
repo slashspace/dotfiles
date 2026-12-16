@@ -33,7 +33,7 @@ echo "Stowing packages..."
 stow -R -t "$HOME" \
   zsh git sheldon nvim starship opencode lazygit \
   rex aerospace karabiner sketchybar borders zed \
-  fastfetch atuin cliamp yazi mactop rime
+  fastfetch cliamp yazi mactop rime
 
 # sketchybarrc skips the CPU/GPU/RAM items when this binary is missing.
 echo "Building sketchybar helper..."

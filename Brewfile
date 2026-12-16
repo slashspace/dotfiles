@@ -19,7 +19,6 @@ brew "sheldon"
 brew "eza"
 brew "bat"
 brew "zoxide"
-brew "atuin"
 brew "fastfetch"
 brew "mactop"
 
