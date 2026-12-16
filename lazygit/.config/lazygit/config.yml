@@ -35,5 +35,5 @@ git:
   diffRenderers:
     - type: stdinFilter
       name: delta
-      command: delta --dark --paging=never
+      command: delta --dark --paging=never --side-by-side=false
       colorArg: always
