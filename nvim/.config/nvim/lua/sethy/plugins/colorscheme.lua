@@ -189,6 +189,8 @@ return {
 					end
 				end,
 			})
-		end,
+		-- setup() only configures; this actually applies the theme.
+		vim.cmd.colorscheme("eldritch")
+	end,
 	},
 }
