@@ -41,7 +41,7 @@ chmod +x ~/dotfiles/install.sh
 exec zsh
 ```
 
-`install.sh` 会在需要时安装 Xcode 命令行工具和 Homebrew，然后执行 `brew bundle`、锁定 Sheldon 插件、stow 全部包，并写入 macOS 默认设置。
+`install.sh` 会在需要时安装 Xcode 命令行工具和 Homebrew，然后执行 `brew bundle`、锁定 Sheldon 插件、stow 全部包、编译 sketchybar 的 helper，并写入 macOS 默认设置。
 
 只链接配置、不重跑安装：
 

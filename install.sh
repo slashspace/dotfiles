@@ -35,6 +35,10 @@ stow -R -t "$HOME" \
   rex aerospace karabiner sketchybar borders zed \
   fastfetch atuin cliamp yazi mactop rime
 
+# sketchybarrc skips the CPU/GPU/RAM items when this binary is missing.
+echo "Building sketchybar helper..."
+make -C "$DOTFILES_DIR/sketchybar/.config/sketchybar/helper"
+
 echo "Applying macOS defaults..."
 defaults write NSGlobalDomain KeyRepeat -int 2
 defaults write NSGlobalDomain InitialKeyRepeat -int 15

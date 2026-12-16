@@ -41,7 +41,7 @@ chmod +x ~/dotfiles/install.sh
 exec zsh
 ```
 
-`install.sh` installs Xcode Command Line Tools and Homebrew if needed, runs `brew bundle`, locks Sheldon plugins, stows every package, and applies macOS defaults.
+`install.sh` installs Xcode Command Line Tools and Homebrew if needed, runs `brew bundle`, locks Sheldon plugins, stows every package, builds sketchybar's helper, and applies macOS defaults.
 
 To link packages without the rest of the installer:
 

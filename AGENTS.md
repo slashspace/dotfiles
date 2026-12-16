@@ -38,7 +38,7 @@ stow -R -t ~ zsh git sheldon nvim starship opencode lazygit \
   fastfetch atuin cliamp yazi mactop rime
 ```
 
-`install.sh` does Xcode CLT, Homebrew, `brew bundle`, Sheldon lock, stow, and macOS defaults.
+`install.sh` does Xcode CLT, Homebrew, `brew bundle`, Sheldon lock, stow, the sketchybar helper build, and macOS defaults.
 
 ## Theme
 
