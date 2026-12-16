@@ -37,6 +37,7 @@ brew "yazi"
 # Helpers
 brew "jq"
 brew "switchaudio-osx"
+brew "imagemagick" # Neovim's snacks.image converts non-PNG pictures with magick
 
 # MCP / Python tooling
 brew "uv" # includes uvx for running Python MCP servers
