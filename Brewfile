@@ -25,6 +25,7 @@ brew "mactop"
 
 # Editor / agents
 brew "neovim"
+brew "tree-sitter-cli" # nvim-treesitter (main) builds every parser with `tree-sitter build`
 brew "opencode"
 brew "tldr"
 brew "tree"
