@@ -8,6 +8,7 @@ macOS dotfiles. Each top-level directory is a GNU Stow package whose contents mi
 |---------|----------|
 | `zsh` | `~/.zshrc`, `~/.zprofile`, `~/.config/zsh/fzf-git.sh` |
 | `git` | `~/.gitconfig` |
+| `bat` | `~/.config/bat/themes` (the Linkarzu syntax theme that delta and bat share) |
 | `lazygit` | `~/.config/lazygit` |
 | `sheldon` | `~/.config/sheldon` |
 | `nvim` | `~/.config/nvim` |
@@ -34,7 +35,7 @@ brew bundle --file=~/dotfiles/Brewfile
 cd ~/dotfiles
 stow -R -t ~ zsh git sheldon nvim starship opencode lazygit \
   rex aerospace karabiner sketchybar borders zed \
-  fastfetch cliamp yazi mactop rime
+  fastfetch bat cliamp yazi mactop rime
 ```
 
 `install.sh` does Xcode CLT, Homebrew, `brew bundle`, Sheldon lock, stow, the sketchybar helper build, and macOS defaults.

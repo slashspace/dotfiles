@@ -14,6 +14,7 @@ dotfiles/
 ├── Brewfile
 ├── zsh/            ~/.zshrc、~/.zprofile
 ├── git/            ~/.gitconfig
+├── bat/            ~/.config/bat (bat 和 delta 共用的 Linkarzu 主题)
 ├── sheldon/        ~/.config/sheldon
 ├── nvim/           ~/.config/nvim
 ├── starship/       ~/.config/starship
@@ -48,7 +49,7 @@ exec zsh
 cd ~/dotfiles
 stow -R -t ~ zsh git sheldon nvim starship opencode lazygit \
   rex aerospace karabiner sketchybar borders zed \
-  fastfetch cliamp yazi mactop rime
+  fastfetch bat cliamp yazi mactop rime
 ```
 
 ## 主题
@@ -243,7 +244,7 @@ Rex 是唯一的例外：它不在 Homebrew 上，去 <https://superlogical.com/
 cd ~/dotfiles
 stow -D -t ~ zsh git sheldon nvim starship opencode \
   rex aerospace karabiner sketchybar borders zed \
-  fastfetch cliamp yazi mactop rime
+  fastfetch bat cliamp yazi mactop rime
 ```
 
 ## License

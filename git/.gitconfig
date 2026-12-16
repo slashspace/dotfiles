@@ -8,7 +8,19 @@
   light = false
   side-by-side = true
   line-numbers = true
-  syntax-theme = Monokai Extended
+  # Linkarzu: syntax theme lives in bat/.config/bat/themes (run `bat cache --build` after editing it).
+  syntax-theme = linkarzu
+  plus-style = syntax "#07341e"
+  minus-style = syntax "#380e12"
+  plus-emph-style = syntax "#0b5230"
+  minus-emph-style = syntax "#54191e"
+  line-numbers-minus-style = "#f16c75"
+  line-numbers-plus-style = "#37f499"
+  line-numbers-left-style = "#6a7380"
+  hunk-header-style = "#04d1f9" "#1f1f1f"
+  hunk-header-decoration-style = "#04d1f9" ul
+  file-style = "#fca6ff" ul
+  commit-style = "#9ad900" bold
 [merge]
   conflictstyle = diff3
 [init]

@@ -14,6 +14,7 @@ dotfiles/
 ├── Brewfile
 ├── zsh/            ~/.zshrc, ~/.zprofile
 ├── git/            ~/.gitconfig
+├── bat/            ~/.config/bat (Linkarzu theme for bat and delta)
 ├── sheldon/        ~/.config/sheldon
 ├── nvim/           ~/.config/nvim
 ├── starship/       ~/.config/starship
@@ -48,7 +49,7 @@ To link packages without the rest of the installer:
 cd ~/dotfiles
 stow -R -t ~ zsh git sheldon nvim starship opencode lazygit \
   rex aerospace karabiner sketchybar borders zed \
-  fastfetch cliamp yazi mactop rime
+  fastfetch bat cliamp yazi mactop rime
 ```
 
 ## Theme
@@ -243,7 +244,7 @@ Rex is the one exception: it is not on Homebrew. Download it from <https://super
 cd ~/dotfiles
 stow -D -t ~ zsh git sheldon nvim starship opencode \
   rex aerospace karabiner sketchybar borders zed \
-  fastfetch cliamp yazi mactop rime
+  fastfetch bat cliamp yazi mactop rime
 ```
 
 ## License
