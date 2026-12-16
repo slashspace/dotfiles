@@ -29,3 +29,11 @@ gui:
       - "#f16c75"
     defaultFgColor:
       - "#ffffff"
+git:
+  # delta renders diffs with syntax highlighting and side-by-side view.
+  # Press | in lazygit to cycle between this and the default renderer.
+  diffRenderers:
+    - type: stdinFilter
+      name: delta
+      command: delta --dark --paging=never
+      colorArg: always

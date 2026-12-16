@@ -36,6 +36,10 @@ brew "yazi"
 # Helpers
 brew "jq"
 brew "switchaudio-osx"
+brew "just"
+brew "git-delta"
+brew "dust"
+brew "cargo-binstall"
 brew "imagemagick" # Neovim's snacks.image converts non-PNG pictures with magick
 
 # MCP / Python tooling
