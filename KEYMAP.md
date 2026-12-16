@@ -16,9 +16,10 @@ Neovim 的日常用法在 `nvim/.config/nvim/USAGE.md`。
 | 全文搜索 | `Space /` 或 `Space s g` | 同样 |
 | 搜光标下的词 | `Space s w` | `Space s w` 打开项目搜索 |
 | 当前文件的符号 | `Space s s` | `Space s s` 打开大纲 |
+| 整个项目的符号 | `Space s S` | 大纲仍是当前文件 |
 | 最近文件 | `Space f r` | `Space f r` 列出已打开的标签 |
 | 最近项目 | `Space f p` | `Space f p` |
-| 切换缓冲 / 标签 | `Space ,` 挑选，`]b` / `[b` 按顺序翻 | `Space ,` |
+| 切换缓冲 / 标签 | `Space ,` 或 `Space f b`，`]b` / `[b` 按顺序翻 | `Space ,` 或 `Space f b` |
 | 项目树 | `Space e` | `Space e` 开关右侧栏 |
 | 改名、新建、删除 | 项目树里 `r` / `a` / `d` | 项目面板里 `r` / `a` / `d` |
 | 跳到定义 | `gd` | `gd` |
@@ -38,7 +39,7 @@ Neovim 的日常用法在 `nvim/.config/nvim/USAGE.md`。
 | Lazygit | `Space g g` 打开，再按一次藏起；里面按 `q` 退出 | 右侧 Git 面板 |
 | 终端 | `Space f t` | `Space f t` |
 | 窗格 | `Ctrl-h` `Ctrl-j` `Ctrl-k` `Ctrl-l` | 同样 |
-| 左右分屏 / 上下分屏 | `Space \|` / `Space -` | 同样 |
+| 左右分屏 / 上下分屏 | `Space w \|` / `Space w -` | 同样 |
 | 关掉分屏 / 最大化 | `Space w d` / `Space w m` | `Space w d` 关掉当前标签，`Space w m` 最大化 |
 | 移动行 | `Alt-j` / `Alt-k` | 同样 |
 | 跳转 | `s` 两个字符，`S` 按语法节点 | |
@@ -87,15 +88,18 @@ Zed 的 `K` 在键位文件里写成 `shift-k`，按下去就是 Shift 加 k。
 | | `/` | 全文搜索 | 都有 |
 | | `,` | 缓冲区；Zed 里是标签切换器 | 都有 |
 | `f` 文件 | `ff` | 找文件 | 都有 |
+| | `fb` | 已打开的缓冲；Zed 里是已打开的标签 | 都有 |
+| | `f Tab` | 所有标签页 | Neovim |
 | | `fg` | Git 跟踪的文件 | Neovim |
 | | `fr` | 最近文件；Zed 里是已打开的标签 | 都有 |
 | | `fp` | 最近项目 | 都有 |
 | | `fc` | 这份 Neovim 配置 | Neovim |
 | | `ft` | 终端 | 都有 |
-| | `fy` | 复制当前路径 | Neovim |
 | `s` 搜索 | `sg` | 全文搜索 | 都有 |
 | | `sw` | 光标下的词 | 都有 |
 | | `ss` | 当前文件的符号 | 都有 |
+| | `sS` | 整个项目的符号 | Neovim |
+| | `sc` | 搜 Neovim 命令 | Neovim |
 | | `sk` | 搜键位 | Neovim |
 | | `sh` | 帮助 | Neovim |
 | | `sr` | 在项目里替换。光标下的词会填进搜索框，右边能预览 | Neovim |
@@ -122,16 +126,24 @@ Zed 的 `K` 在键位文件里写成 `shift-k`，按下去就是 Shift 加 k。
 | | `ghd` / `ghD` | 和索引比 / 和上一提交比 | Neovim |
 | | `ghB` | 开关行内 blame | Neovim |
 | | `]h` / `[h` | 下一个 / 上一个 hunk | Neovim |
-| `w` 窗口 | `\|` | 左右分屏 | 都有 |
-| | `-` | 上下分屏 | 都有 |
+| `w` 窗口 | `w\|` | 左右分屏 | 都有 |
+| | `w-` | 上下分屏 | 都有 |
 | | `wd` | 关掉当前分屏；Zed 里关掉当前标签 | 都有 |
 | | `wm` | 最大化 | 都有 |
 | `<tab>` | `<tab>` | 新建标签页 | Neovim |
 | | `]` / `[` | 下一个 / 上一个 | Neovim |
 | | `d` | 关闭 | Neovim |
-| `b` | `bd` | 关掉当前缓冲 | Neovim |
+| `b` 缓冲 | `bb` | 切到上一个缓冲，和 `Ctrl-6` 相同 | Neovim |
+| | `bd` | 关掉当前缓冲，窗格还在 | Neovim |
+| | `bo` | 关掉其它缓冲 | Neovim |
 | 数字 | `1`–`9` | 当前窗格里的前几个标签 | Zed |
-| `u` | `uh` | 开关 inlay hints | 都有 |
+| `u` 界面 | `uh` | 开关行内类型提示 | 都有 |
+| | `us` / `uw` | 拼写 / 自动换行 | Neovim |
+| | `ul` / `uL` | 行号 / 相对行号 | Neovim |
+| | `ud` / `uc` | 诊断标记 / 隐藏标记 | Neovim |
+| | `ug` / `uD` | 缩进参考线 / 淡化其他代码 | Neovim |
+| | `uT` | 语法高亮 | Neovim |
+| | `uf` / `uF` | 当前文件 / 全局的保存时格式化 | Neovim |
 | `x` | `xx` / `xX` | 工作区 / 当前文件的诊断列表 | Neovim |
 | | `xt` | 待办列表 | Neovim |
 | | `xq` / `xl` | quickfix / location list | Neovim |

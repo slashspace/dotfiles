@@ -113,9 +113,12 @@ return {
 						RenderMarkdownQuote = { fg = c.warn },
 						TreesitterContext = { sp = c.bg },
 						NormalFloat = { bg = "NONE" },
-						FloatBorder = { fg = c.green, bg = c.bg },
-						FloatTitle = { fg = c.green, bg = c.bg },
-						FloatFooter = { fg = c.green, bg = c.bg },
+						FloatBorder = { fg = c.green, bg = "NONE" },
+						MiniNotifyBorder = { fg = c.green, bg = "NONE" },
+						MiniNotifyNormal = { fg = c.fg, bg = "NONE" },
+						MiniNotifyTitle = { fg = c.green, bg = "NONE" },
+						FloatTitle = { fg = c.green, bg = "NONE" },
+						FloatFooter = { fg = c.green, bg = "NONE" },
 						Visual = { bg = c.selection, fg = c.bg },
 						PreProc = { fg = c.orange },
 						["@operator"] = { fg = c.green },
@@ -126,18 +129,44 @@ return {
 						DiagnosticVirtualTextOk = { bg = c.selection, fg = c.bg },
 						DiagnosticInfo = { fg = c.cyan },
 						DiagnosticHint = { fg = c.green },
+						-- Eldritch paints inlay hints as a cyan chip. Use the comment color, no background.
+						LspInlayHint = { fg = c.comment, bg = "NONE", italic = true },
+						MiniIconsGrey = { fg = c.comment },
+						MiniIconsGreen = { fg = c.green },
+						MiniIconsCyan = { fg = c.cyan },
+						MiniIconsAzure = { fg = c.cyan },
+						MiniIconsBlue = { fg = c.purple },
+						MiniIconsPurple = { fg = c.purple },
+						MiniIconsYellow = { fg = c.yellow },
+						MiniIconsOrange = { fg = c.red },
+						MiniIconsRed = { fg = c.error },
 						DiagnosticWarn = { fg = c.warn },
 						DiagnosticOk = { fg = c.purple },
 						DiagnosticError = { fg = c.error },
 						ColorColumn = { bg = c.cursorline },
 						StatusLine = { bg = "NONE" },
+					-- The winbar sits on the same glass. WinBar1 is the modified flag and
+					-- the path, WinBar3 is the filename.
+					WinBar = { bg = "NONE" },
+					WinBarNC = { bg = "NONE" },
+					WinBar1 = { fg = c.cyan },
+					WinBar3 = { fg = c.cursor, bold = true },
+						TabLine = { fg = c.comment, bg = "NONE" },
+						TabLineFill = { bg = "NONE" },
+						TabLineSel = { fg = c.bg, bg = c.green, bold = true },
 						BlinkCmpKindDict = { fg = c.selection },
-						TroubleNormal = { bg = c.bg },
-						TroubleNormalNC = { bg = c.bg },
+						TroubleNormal = { bg = "NONE" },
+						TroubleNormalNC = { bg = "NONE" },
+						-- Untracked and ignored names used NonText (#3d3d3d) and disappeared on #0a0a0a.
+						SnacksPickerGitStatusUntracked = { fg = c.comment },
+						SnacksPickerGitStatusIgnored = { fg = c.comment },
+						SnacksPickerPathIgnored = { fg = c.comment },
+						SnacksPickerPathHidden = { fg = c.comment },
 					}
-					-- Picker and file tree: solid background, green border, gray current row.
-					local picker_body = { fg = c.fg, bg = c.bg }
-					local picker_border = { fg = c.green, bg = c.bg }
+					-- Picker and file tree follow the terminal background, so Ghostty's
+					-- window opacity applies. The current row stays a solid gray.
+					local picker_body = { fg = c.fg, bg = "NONE" }
+					local picker_border = { fg = c.green, bg = "NONE" }
 					local picker_line = { fg = c.fg, bg = c.cursorline }
 					for _, name in ipairs({
 						"SnacksPicker",
@@ -148,7 +177,7 @@ return {
 					}) do
 						mapped[name] = picker_body
 						mapped[name .. "Border"] = picker_border
-						mapped[name .. "Title"] = name == "SnacksPickerPreview" and { fg = c.cyan, bg = c.bg } or picker_border
+						mapped[name .. "Title"] = name == "SnacksPickerPreview" and { fg = c.cyan, bg = "NONE" } or picker_border
 						mapped[name .. "Footer"] = picker_border
 						mapped[name .. "CursorLine"] = picker_line
 					end

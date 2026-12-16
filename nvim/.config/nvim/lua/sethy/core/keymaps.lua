@@ -59,8 +59,8 @@ vim.keymap.set("n", "<leader><tab>d", "<cmd>tabclose<CR>", { desc = "Close tab" 
 vim.keymap.set("n", "<leader><tab>]", "<cmd>tabnext<CR>", { desc = "Next tab" })
 vim.keymap.set("n", "<leader><tab>[", "<cmd>tabprevious<CR>", { desc = "Previous tab" })
 
-vim.keymap.set("n", "<leader>|", "<C-w>v", { desc = "Split window right" })
-vim.keymap.set("n", "<leader>-", "<C-w>s", { desc = "Split window below" })
+vim.keymap.set("n", "<leader>w|", "<C-w>v", { desc = "Split window right" })
+vim.keymap.set("n", "<leader>w-", "<C-w>s", { desc = "Split window below" })
 vim.keymap.set("n", "<leader>wd", "<C-w>c", { desc = "Close window" })
 
 vim.keymap.set("n", "<leader>ft", function()
@@ -68,13 +68,6 @@ vim.keymap.set("n", "<leader>ft", function()
 end, { desc = "Open terminal" })
 
 vim.keymap.set("n", "<leader>l", "<cmd>Lazy<cr>", { desc = "Lazy" })
-
--- Copy filepath to the clipboard
-vim.keymap.set("n", "<leader>fy", function()
-    local filePath = vim.fn.expand("%:~")
-    vim.fn.setreg("+", filePath)
-    print("File path copied to clipboard: " .. filePath)
-end, { desc = "Copy file path to clipboard" })
 
 -- restart
 vim.keymap.set("n", "<leader>re", "<cmd>restart<cr>", {

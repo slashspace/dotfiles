@@ -7,7 +7,9 @@ return {
 
         local colors = {
             bg = "#0a0a0a",
-            surface = "#0a0a0a",
+            -- NONE follows the terminal, so the bar glasses with the window.
+            -- The mode pill keeps its own color and stays solid.
+            surface = "NONE",
             fg = "#ffffff",
             grey = "#b7bfce",
             green = "#37f499",
@@ -58,12 +60,7 @@ return {
             symbols = { added = " ", modified = " ", removed = " " },
         }
 
-        local filename = {
-            'filename',
-            file_status = true,
-            path = 1,
-        }
-
+        -- The filename lives in the winbar at the top (core/options.lua).
         local diagnostics = {
             "diagnostics",
             sources = { "nvim_diagnostic" },
@@ -97,7 +94,7 @@ return {
 			sections = {
                 lualine_a = { mode },
                 lualine_b = { branch },
-                lualine_c = { diff, filename, diagnostics },
+                lualine_c = { diff, diagnostics },
 				lualine_x = {
 					{
 						lazy_status.updates,

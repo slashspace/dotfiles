@@ -43,7 +43,7 @@ truncate_to_repo = false
 format = '[$path]($style) '
 
 [git_branch]
-style = 'bold #f1fc79'
+style = 'bold #9ad900'
 format = '[$symbol$branch]($style) '
 
 [git_status]

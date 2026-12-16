@@ -86,7 +86,7 @@ return {
                 layout = {
                     -- presets options : "default" , "ivy" , "ivy-split" , "telescope" , "vscode", "select" , "sidebar"
                     -- override picker layout in keymaps function as a param below
-                    preset = "telescope", -- defaults to this layout unless overidden
+                    preset = "ivy",
                     cycle = false,
                 },
                 layouts = {
@@ -133,9 +133,9 @@ return {
                         layout = {
                             box = "vertical",
                             backdrop = false,
+                            row = -1,
                             width = 0,
-                            height = 0.4,
-                            position = "bottom",
+                            height = 0.7,
                             border = "top",
                             title = " {title} {live} {flags}",
                             title_pos = "left",
@@ -192,6 +192,34 @@ return {
             { "<leader>,", function() require("snacks").picker.buffers() end, desc = "Buffers" },
 
             { "<leader>ff", function() require("snacks").picker.files() end, desc = "Find files" },
+            { "<leader>fb", function() require("snacks").picker.buffers() end, desc = "Find buffers" },
+            { "<leader>f<Tab>", function()
+                local items = {}
+                for _, tab in ipairs(vim.api.nvim_list_tabpages()) do
+                    local win = vim.api.nvim_tabpage_get_win(tab)
+                    local buf = vim.api.nvim_win_get_buf(win)
+                    local path = vim.api.nvim_buf_get_name(buf)
+                    local name = path == "" and "[No Name]" or vim.fn.fnamemodify(path, ":~:.")
+                    local current = tab == vim.api.nvim_get_current_tabpage() and " *" or ""
+                    items[#items + 1] = {
+                        text = vim.api.nvim_tabpage_get_number(tab) .. "  " .. name .. current,
+                        file = path ~= "" and path or nil,
+                        tabpage = tab,
+                    }
+                end
+                require("snacks").picker.pick({
+                    title = "Tabs",
+                    items = items,
+                    format = "text",
+                    preview = "file",
+                    confirm = function(picker, item)
+                        picker:close()
+                        if item and item.tabpage then
+                            vim.api.nvim_set_current_tabpage(item.tabpage)
+                        end
+                    end,
+                })
+            end, desc = "Find tabs" },
             { "<leader>fg", function() require("snacks").picker.git_files() end, desc = "Git files" },
             { "<leader>fr", function() require("snacks").picker.recent() end, desc = "Recent files" },
             { "<leader>fp", function() require("snacks").picker.projects() end, desc = "Projects" },
@@ -200,12 +228,16 @@ return {
             { "<leader>sg", function() require("snacks").picker.grep() end, desc = "Grep" },
             { "<leader>sw", function() require("snacks").picker.grep_word() end, desc = "Grep word", mode = { "n", "x" } },
             { "<leader>ss", function() require("snacks").picker.lsp_symbols() end, desc = "Document symbols" },
+            { "<leader>sS", function() require("snacks").picker.lsp_workspace_symbols() end, desc = "Workspace symbols" },
+            { "<leader>sc", function() require("snacks").picker.commands() end, desc = "Commands" },
             { "<leader>sk", function() require("snacks").picker.keymaps({ layout = "ivy" }) end, desc = "Search keymaps" },
             { "<leader>sh", function() require("snacks").picker.help() end, desc = "Help pages" },
             { "<leader>sR", function() require("snacks").picker.resume() end, desc = "Resume last picker" },
 
             { "<leader>e", function() require("snacks").explorer() end, desc = "Project explorer" },
+            { "<leader>bb", "<cmd>e #<cr>", desc = "Switch to other buffer" },
             { "<leader>bd", function() require("snacks").bufdelete() end, desc = "Delete buffer" },
+            { "<leader>bo", function() require("snacks").bufdelete.other() end, desc = "Delete other buffers" },
             { "<leader>cR", function() require("snacks").rename.rename_file() end, desc = "Rename file" },
 
             { "<leader>gg", function() require("snacks").lazygit() end, desc = "Lazygit (repo)" },

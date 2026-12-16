@@ -1,5 +1,17 @@
 return {
     {
+        "echasnovski/mini.icons",
+        lazy = true,
+        opts = {},
+        init = function()
+            package.preload["nvim-web-devicons"] = function()
+                require("mini.icons").mock_nvim_web_devicons()
+                return package.loaded["nvim-web-devicons"]
+            end
+        end,
+    },
+    { "nvim-tree/nvim-web-devicons", enabled = false },
+    {
         "echasnovski/mini.pairs",
         event = "InsertEnter",
         opts = {},
@@ -67,13 +79,14 @@ return {
                     end,
                 },
                 window = {
+                    winblend = 0,
                     config = function()
                         return {
                             title = "",
-                            anchor = "SE",
-                            row = vim.o.lines - 2,
-                            col = vim.o.columns,
-                            border = "none",
+                            anchor = "NE",
+                            border = "rounded",
+                            row = 1,
+                            col = vim.o.columns - 1,
                         }
                     end,
                 },

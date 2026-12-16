@@ -48,12 +48,6 @@ return {
                 vim.keymap.set("i", "<C-h>", function() vim.lsp.buf.signature_help() end, opts)
                 vim.keymap.set("i", "<C-s>", function() vim.lsp.buf.signature_help() end, opts)
 
-                opts.desc = "Toggle inlay hints"
-                vim.keymap.set("n", "<leader>uh", function()
-                    local enabled = vim.lsp.inlay_hint.is_enabled({ bufnr = ev.buf })
-                    vim.lsp.inlay_hint.enable(not enabled, { bufnr = ev.buf })
-                end, opts)
-
                 vim.lsp.inlay_hint.enable(true, { bufnr = ev.buf })
             end,
         })

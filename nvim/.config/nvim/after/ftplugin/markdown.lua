@@ -432,6 +432,20 @@ vim.keymap.set("n", "<leader>h6", function() toggle_heading(6) end, { buffer = t
 -- highlights for markdown files to render highlights properly
 -- thx to Linkarzu for this
 
+local markdown_buf = vim.api.nvim_get_current_buf()
+vim.schedule(function()
+    if not vim.api.nvim_buf_is_valid(markdown_buf) then
+        return
+    end
+    local ok, wk = pcall(require, "which-key")
+    if ok then
+        wk.add({
+            { "<leader>h", group = "Heading", buffer = markdown_buf },
+            { "<leader>t", group = "Tasks", buffer = markdown_buf },
+        })
+    end
+end)
+
 local heading_bgs = { "#987afb", "#37f499", "#04d1f9", "#fca6ff", "#9ad900", "#e58f2a" }
 for level, bg in ipairs(heading_bgs) do
     vim.api.nvim_set_hl(0, "@markup.heading." .. level .. ".markdown", {

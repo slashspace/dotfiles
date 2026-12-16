@@ -8,11 +8,10 @@ export GREY=0xffb7bfce
 export RED=0xfff16c75
 export GREEN=0xff37f499
 export BLUE=0xff04d1f9
-export YELLOW=0xfff1fc79
-export ORANGE=0xff987afb
+export YELLOW=0xff9ad900
+export ORANGE=0xffe58f2a
 export MAGENTA=0xfffca6ff
-# Eldritch purples, matching the timer countdown text.
-export PURPLE=0xffa48cf2
+export PURPLE=0xff987afb
 export BG1=0x603d3d3d
 export BG2=0x601f1f1f
 
