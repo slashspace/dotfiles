@@ -42,10 +42,12 @@ patch:
       hilited_candidate_label_color: 0xFF0A0A0A
       hilited_comment_text_color: 0xFF292929
 
+  # 终端和编辑器默认英文 (ascii_mode) 并启用 vim 模式 (Esc 切回英文)。
+  # 按应用的 bundle id 匹配, 换终端时要同步改这里; 改完需"重新部署"。
   app_options:
     dev.zed.Zed:
       ascii_mode: true
       vim_mode: true
-    com.mitchellh.ghostty:
+    com.superlogical.rex:
       ascii_mode: true
       vim_mode: true
