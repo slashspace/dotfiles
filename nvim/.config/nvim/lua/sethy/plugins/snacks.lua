@@ -9,6 +9,9 @@ return {
             lazygit = {
                 -- Same Linkarzu colors as lazygit/.config/lazygit/config.yml.
                 -- Snacks appends its own theme after that file, so this copy is what Neovim shows.
+                -- Note: snacks sets LG_CONFIG_FILE to (App Support config, snacks theme).
+                -- The App Support config.yml is a symlink to ~/.config/lazygit/config.yml,
+                -- so diffRenderers from that file are visible in lazygit opened from Neovim.
                 config = {
                     os = { editPreset = "nvim-remote" },
                     gui = {
