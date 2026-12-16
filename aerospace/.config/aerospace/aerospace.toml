@@ -197,16 +197,10 @@ run = ['layout floating']
 if.app-id = 'com.apple.TextEdit'
 run = ['layout floating']
 [[on-window-detected]]
-if.app-id = 'com.fortinet.FortiClient '
-run = ['layout floating']
-[[on-window-detected]]
 if.app-id = 'com.apple.systempreferences'
 run = ['layout floating']
 [[on-window-detected]]
 if.app-id = 'com.apple.reminders'
-run = 'layout floating'
-[[on-window-detected]]
-if.app-id = 'com.anysphere.sand'
 run = 'layout floating'
 [[on-window-detected]]
 if.app-id = 'com.parallels.macvm'
@@ -225,9 +219,6 @@ run = "move-node-to-workspace 0"
 
 
 # 当打开 浏览器时，将浏览器移动到工作区 1
-[[on-window-detected]]
-if.app-id = 'com.google.Chrome'
-run = "move-node-to-workspace 1"
 [[on-window-detected]]
 if.app-id = 'company.thebrowser.Browser'
 run = "move-node-to-workspace 1"
@@ -274,9 +265,6 @@ if.app-id = 'com.tencent.meeting'
 run = "move-node-to-workspace 4"
 [[on-window-detected]]
 if.app-id = 'com.apple.ScreenContinuity'
-run = ['move-node-to-workspace 4']
-[[on-window-detected]]
-if.app-id = 'com.jdjr.huangjin'
 run = ['move-node-to-workspace 4']
 [[on-window-detected]]
 if.app-id = 'now.typeless.desktop'
