@@ -93,7 +93,8 @@
         "type": "local",
         "command": ["npx", "-y", "@modelcontextprotocol/server-github"],
         "environment": {
-          "GITHUB_TOKEN": "{env:GITHUB_TOKEN}",
+          // server-github only reads this exact name; GITHUB_TOKEN is silently ignored.
+          "GITHUB_PERSONAL_ACCESS_TOKEN": "{env:GITHUB_TOKEN}",
         },
       },
       "web-search-prime": {
