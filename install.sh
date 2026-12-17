@@ -39,6 +39,19 @@ stow -R -t "$HOME" \
 echo "Building sketchybar helper..."
 make -C "$DOTFILES_DIR/sketchybar/.config/sketchybar/helper"
 
+# lazygit on macOS reads ~/Library/Application Support/lazygit/config.yml,
+# not the XDG path. Symlink it so lazygit, snacks.lazygit, and delta all
+# see the same config (including diffRenderers) wherever they look.
+echo "Linking lazygit into Application Support..."
+mkdir -p "$HOME/Library/Application Support/lazygit"
+ln -sf "$HOME/.config/lazygit/config.yml" \
+    "$HOME/Library/Application Support/lazygit/config.yml"
+
+# delta's linkarzu syntax theme lives in ~/.config/bat/themes/, which is
+# only visible after `bat cache --build` regenerates bat's theme cache.
+echo "Building bat theme cache..."
+bat cache --build
+
 echo "Applying macOS defaults..."
 defaults write NSGlobalDomain KeyRepeat -int 2
 defaults write NSGlobalDomain InitialKeyRepeat -int 15

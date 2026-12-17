@@ -1,0 +1,6 @@
+# Matches .editorconfig: 2 spaces for Lua.
+# stylua is the on-save formatter (conform.nvim), so this also keeps
+# new edits consistent with the files normalized by the deep clean.
+indent_type = "Spaces"
+indent_width = 2
+column_width = 120

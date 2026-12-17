@@ -15,6 +15,7 @@ dotfiles/
 ├── zsh/            ~/.zshrc, ~/.zprofile
 ├── git/            ~/.gitconfig
 ├── bat/            ~/.config/bat (Linkarzu theme for bat and delta)
+├── lazygit/        ~/.config/lazygit
 ├── sheldon/        ~/.config/sheldon
 ├── nvim/           ~/.config/nvim
 ├── starship/       ~/.config/starship

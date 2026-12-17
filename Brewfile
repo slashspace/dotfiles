@@ -43,7 +43,7 @@ brew "cargo-binstall"
 brew "imagemagick" # Neovim's snacks.image converts non-PNG pictures with magick
 
 # MCP / Python tooling
-brew "uv" # includes uvx for running Python MCP servers
+brew "uv"
 
 # Desktop (macOS)
 brew "sketchybar"

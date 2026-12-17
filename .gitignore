@@ -21,3 +21,4 @@ cliamp/.config/cliamp/bookmarks_migrated
 cliamp/.config/cliamp/resume.json
 .playwright
 .playwright-cli
+cliamp/.config/cliamp/radio_favorites.toml.lock

@@ -15,6 +15,7 @@ dotfiles/
 ├── zsh/            ~/.zshrc、~/.zprofile
 ├── git/            ~/.gitconfig
 ├── bat/            ~/.config/bat (bat 和 delta 共用的 Linkarzu 主题)
+├── lazygit/        ~/.config/lazygit
 ├── sheldon/        ~/.config/sheldon
 ├── nvim/           ~/.config/nvim
 ├── starship/       ~/.config/starship

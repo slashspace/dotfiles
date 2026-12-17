@@ -8,7 +8,12 @@ vim.keymap.set("n", "<A-k>", "<cmd>execute 'move .-' . (v:count1 + 1)<cr>==", { 
 vim.keymap.set("i", "<A-j>", "<esc><cmd>m .+1<cr>==gi", { desc = "Move line down" })
 vim.keymap.set("i", "<A-k>", "<esc><cmd>m .-2<cr>==gi", { desc = "Move line up" })
 vim.keymap.set("v", "<A-j>", ":<C-u>execute \"'<,'>move '>+\" . v:count1<cr>gv=gv", { desc = "Move selection down" })
-vim.keymap.set("v", "<A-k>", ":<C-u>execute \"'<,'>move '<-\" . (v:count1 + 1)<cr>gv=gv", { desc = "Move selection up" })
+vim.keymap.set(
+  "v",
+  "<A-k>",
+  ":<C-u>execute \"'<,'>move '<-\" . (v:count1 + 1)<cr>gv=gv",
+  { desc = "Move selection up" }
+)
 
 vim.keymap.set("n", "J", "mzJ`z")
 vim.keymap.set("n", "<C-d>", "<C-d>zz", { desc = "move down in buffer with cursor centered" })
@@ -29,30 +34,33 @@ vim.keymap.set("n", "<C-c>", ":nohl<CR>", { desc = "Clear search hl", silent = t
 vim.keymap.set("n", "<leader>X", "<cmd>!chmod +x %<CR>", { silent = true, desc = "makes file executable" })
 
 local function cycle_buffer(step)
-    local buffers = vim.tbl_filter(function(buf)
-        return vim.bo[buf].buflisted and vim.bo[buf].buftype == ""
-    end, vim.api.nvim_list_bufs())
-    if #buffers == 0 then
-        return
+  local buffers = vim.tbl_filter(function(buf)
+    return vim.bo[buf].buflisted and vim.bo[buf].buftype == ""
+  end, vim.api.nvim_list_bufs())
+  if #buffers == 0 then
+    return
+  end
+  local current = vim.api.nvim_get_current_buf()
+  local index
+  for i, buf in ipairs(buffers) do
+    if buf == current then
+      index = i
+      break
     end
-    local current = vim.api.nvim_get_current_buf()
-    local index
-    for i, buf in ipairs(buffers) do
-        if buf == current then
-            index = i
-            break
-        end
-    end
-    local target = index
-        and buffers[((index - 1 + step) % #buffers) + 1]
-        or (step > 0 and buffers[1] or buffers[#buffers])
-    if target ~= current then
-        vim.api.nvim_set_current_buf(target)
-    end
+  end
+  local target = index and buffers[((index - 1 + step) % #buffers) + 1]
+    or (step > 0 and buffers[1] or buffers[#buffers])
+  if target ~= current then
+    vim.api.nvim_set_current_buf(target)
+  end
 end
 
-vim.keymap.set("n", "]b", function() cycle_buffer(1) end, { desc = "Next buffer" })
-vim.keymap.set("n", "[b", function() cycle_buffer(-1) end, { desc = "Previous buffer" })
+vim.keymap.set("n", "]b", function()
+  cycle_buffer(1)
+end, { desc = "Next buffer" })
+vim.keymap.set("n", "[b", function()
+  cycle_buffer(-1)
+end, { desc = "Previous buffer" })
 
 vim.keymap.set("n", "<leader><tab><tab>", "<cmd>tabnew<CR>", { desc = "New tab" })
 vim.keymap.set("n", "<leader><tab>d", "<cmd>tabclose<CR>", { desc = "Close tab" })
@@ -70,12 +78,12 @@ vim.keymap.set("n", "<C-k>", "<C-w>k", { desc = "Window up" })
 vim.keymap.set("n", "<C-l>", "<C-w>l", { desc = "Window right" })
 
 vim.keymap.set("n", "<leader>ft", function()
-    vim.cmd("botright split | terminal")
+  vim.cmd("botright split | terminal")
 end, { desc = "Open terminal" })
 
 vim.keymap.set("n", "<leader>l", "<cmd>Lazy<cr>", { desc = "Lazy" })
 
 -- restart
 vim.keymap.set("n", "<leader>re", "<cmd>restart<cr>", {
-    desc = "Restart Neovim (:restart)",
+  desc = "Restart Neovim (:restart)",
 })
