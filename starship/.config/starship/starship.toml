@@ -19,7 +19,7 @@ disabled = true
 [time]
 style = 'bold #987afb'
 disabled = false
-format = '\[[[$time]($style)]\] '
+format = '[ $time ]($style) '
 time_format = '%y/%m/%d'
 [kubernetes]
 disabled = true
