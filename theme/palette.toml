@@ -1,0 +1,60 @@
+# The linkarzu palette. Single source of truth for every tool's colors.
+# Edit this file, then run:  python3 theme/gen.py
+# The generated files carry a "GENERATED" header — don't edit them by hand.
+
+[core]
+bg       = "#0a0a0a"
+fg       = "#ffffff"
+cursor   = "#f94dff"
+cursorline = "#3d3d3d"
+selection  = "#e9b3fd"
+status   = "#141414"
+
+[ansi]                       # terminal 16-color palette (Rex/Ghostty)
+black  = "#0a0a0a"
+red    = "#f16c75"           # also: error
+green  = "#37f499"           # also: keyword, success
+yellow = "#9ad900"           # also: string
+blue   = "#987afb"           # also: purple (eldritch name)
+magenta = "#fca6ff"          # also: pink (eldritch name)
+cyan   = "#04d1f9"           # also: type, variable
+white  = "#ffffff"
+bright_black = "#e58f2a"     # orange
+
+[syntax]
+comment   = "#b7bfce"        # italic
+keyword   = "#37f499"        # italic
+string    = "#9ad900"
+number    = "#e58f2a"
+function  = "#fca6ff"
+type      = "#04d1f9"
+variable  = "#04d1f9"
+operator  = "#37f499"
+macro     = "#05ff23"
+constant  = "#e58f2a"
+
+[ui]
+border    = "#3d3d3d"
+scrollbar = "#525252"
+codeblock = "#1f1f1f"
+warn      = "#f1fc79"
+
+[neutral]                    # 9-step gray ramp (matches OpenCode's hue.neutral)
+100 = "#ffffff"
+200 = "#ffffff"
+300 = "#d5dae3"
+400 = "#b7bfce"              # comment
+500 = "#6a7380"              # dim text, line numbers
+600 = "#3d3d3d"              # border, cursorline
+700 = "#1f1f1f"              # codeblock, raised bg
+800 = "#0a0a0a"              # background
+900 = "#000000"
+
+[headings]                   # Markdown heading backgrounds (nvim/render-markdown)
+1 = "#2d244b"
+2 = "#10492d"
+3 = "#013e4a"
+4 = "#4b314c"
+5 = "#1e2b00"
+6 = "#2d1c08"
+fg = "#0d1116"
