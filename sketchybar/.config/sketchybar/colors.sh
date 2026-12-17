@@ -1,4 +1,4 @@
-# GENERATED from theme/palette.toml — edit there, run: python3 theme/gen.py
+# GENERATED from theme/palettes/ — edit the palette, run: python3 theme/gen.py
 
 #!/bin/bash
 export TRANSPARENT=0x00000000
@@ -26,4 +26,3 @@ export GRAPH_BORDER_COLOR=0xff525252
 export ICON_COLOR=$WHITE
 export LABEL_COLOR=$WHITE
 export POPUP_BORDER_COLOR=$BLUE
-export TRANSPARENT_LABEL={argb(p['core']['fg'], '50')}

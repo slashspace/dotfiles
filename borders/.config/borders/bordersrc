@@ -1,8 +1,6 @@
-# GENERATED from theme/palette.toml — edit there, run: python3 theme/gen.py
+# GENERATED from theme/palettes/ — edit the palette, run: python3 theme/gen.py
 #!/bin/bash
-# JankyBorders. Active border is the linkarzu cursor color.
 set -euo pipefail
-
 options=(
     "style=round"
     "hidpi=on"
@@ -10,5 +8,4 @@ options=(
     "inactive_color=0x00000000"
     "width=8.0"
 )
-
 exec borders "${options[@]}"
