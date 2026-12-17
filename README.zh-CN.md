@@ -30,7 +30,8 @@ dotfiles/
 ├── fastfetch/      ~/.config/fastfetch
 ├── cliamp/         ~/.config/cliamp
 ├── yazi/           ~/.config/yazi
-└── mactop/         ~/.mactop
+├── mactop/         ~/.mactop
+└── theme/          （非 stow 包；调色板源文件 + 生成器）
 ```
 
 ## 安装
@@ -243,7 +244,7 @@ Rex 是唯一的例外：它不在 Homebrew 上，去 <https://superlogical.com/
 
 ```bash
 cd ~/dotfiles
-stow -D -t ~ zsh git sheldon nvim starship opencode \
+stow -D -t ~ zsh git sheldon nvim starship opencode lazygit \
   rex aerospace karabiner sketchybar borders zed \
   fastfetch bat cliamp yazi mactop rime
 ```

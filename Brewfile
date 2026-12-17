@@ -42,9 +42,6 @@ brew "dust"
 brew "cargo-binstall"
 brew "imagemagick" # Neovim's snacks.image converts non-PNG pictures with magick
 
-# MCP / Python tooling
-brew "uv"
-
 # Desktop (macOS)
 brew "sketchybar"
 brew "borders" # JankyBorders: window focus borders (FelixKratz/formulae)

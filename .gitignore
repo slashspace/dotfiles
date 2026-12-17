@@ -3,10 +3,6 @@
 karabiner/.config/karabiner/automatic_backups/
 sketchybar/.config/sketchybar/helper/helper
 
-opencode/.config/opencode/node_modules/
-opencode/.config/opencode/package.json
-opencode/.config/opencode/package-lock.json
-opencode/.config/opencode/.opencode/
 
 .DS_Store
 

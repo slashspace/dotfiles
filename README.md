@@ -30,7 +30,8 @@ dotfiles/
 ├── fastfetch/      ~/.config/fastfetch
 ├── cliamp/         ~/.config/cliamp
 ├── yazi/           ~/.config/yazi
-└── mactop/         ~/.mactop
+├── mactop/         ~/.mactop
+└── theme/          (not a stow package; palette source + generator)
 ```
 
 ## Install
@@ -243,7 +244,7 @@ Rex is the one exception: it is not on Homebrew. Download it from <https://super
 
 ```bash
 cd ~/dotfiles
-stow -D -t ~ zsh git sheldon nvim starship opencode \
+stow -D -t ~ zsh git sheldon nvim starship opencode lazygit \
   rex aerospace karabiner sketchybar borders zed \
   fastfetch bat cliamp yazi mactop rime
 ```

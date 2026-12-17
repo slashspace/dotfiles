@@ -26,7 +26,7 @@ macOS dotfiles. Each top-level directory is a GNU Stow package whose contents mi
 | `yazi` | `~/.config/yazi` |
 | `mactop` | `~/.mactop` |
 
-Root files (`install.sh`, `Brewfile`, README) are not packages. `.stow-local-ignore` lists them.
+Root files (`install.sh`, `Brewfile`, README) are not packages. `theme/` holds the palette source and generator — also not a stow package. `.stow-local-ignore` lists all of them.
 
 ## Commands
 
